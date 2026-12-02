@@ -1,0 +1,57 @@
+graph LR
+  module_src_constants_infra_ts["src/constants/infra.ts"]
+  module_src_controlPlane_test_ts["src/controlPlane.test.ts"]
+  module_src_destroy_test_ts["src/destroy.test.ts"]
+  module_src_ensure_test_ts["src/ensure.test.ts"]
+  module_src_features_workers_adapters_outbound_cloudflareAssets_ts["src/features/workers/adapters/outbound/cloudflareAssets.ts"]
+  module_src_features_workers_adapters_outbound_cloudflareDomains_ts["src/features/workers/adapters/outbound/cloudflareDomains.ts"]
+  module_src_features_workers_adapters_outbound_cloudflareHttp_ts["src/features/workers/adapters/outbound/cloudflareHttp.ts"]
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts["src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"]
+  module_src_features_workers_adapters_outbound_createFileArtifactSource_ts["src/features/workers/adapters/outbound/createFileArtifactSource.ts"]
+  module_src_features_workers_bindings_ts["src/features/workers/bindings.ts"]
+  module_src_features_workers_composition_createInfraAdapter_ts["src/features/workers/composition/createInfraAdapter.ts"]
+  module_src_features_workers_destroy_ts["src/features/workers/destroy.ts"]
+  module_src_features_workers_ensure_ts["src/features/workers/ensure.ts"]
+  module_src_features_workers_generate_ts["src/features/workers/generate.ts"]
+  module_src_features_workers_status_ts["src/features/workers/status.ts"]
+  module_src_features_workers_support_ts["src/features/workers/support.ts"]
+  module_src_index_ts["src/index.ts"]
+  module_src_lifecycle_test_ts["src/lifecycle.test.ts"]
+  module_src_outputs_test_ts["src/outputs.test.ts"]
+  module_src_testing_fixtures_ts["src/testing/fixtures.ts"]
+  module_src_types_workers_ts["src/types/workers.ts"]
+  export_createFetchWorkersControlPlane["createFetchWorkersControlPlane"]
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts --> export_createFetchWorkersControlPlane
+  export_createFetchWorkersControlPlane -.-> export_WorkersControlPlane
+  export_createFileArtifactSource["createFileArtifactSource"]
+  module_src_features_workers_adapters_outbound_createFileArtifactSource_ts --> export_createFileArtifactSource
+  export_createFileArtifactSource -.-> export_WorkersArtifactSource
+  export_createInfraAdapter["createInfraAdapter"]
+  module_src_features_workers_composition_createInfraAdapter_ts --> export_createInfraAdapter
+  export_createInfraAdapter -.-> export_WorkersAdapterOptions
+  export_infraAdapterDescriptor["infraAdapterDescriptor"]
+  module_src_constants_infra_ts --> export_infraAdapterDescriptor
+  export_WorkersAdapterOptions["WorkersAdapterOptions"]
+  module_src_types_workers_ts --> export_WorkersAdapterOptions
+  export_WorkersAdapterOptions -.-> export_WorkersArtifactSource
+  export_WorkersAdapterOptions -.-> export_WorkersControlPlane
+  export_WorkersArtifact["WorkersArtifact"]
+  module_src_types_workers_ts --> export_WorkersArtifact
+  export_WorkersArtifact -.-> export_WorkersAsset
+  export_WorkersArtifactSource["WorkersArtifactSource"]
+  module_src_types_workers_ts --> export_WorkersArtifactSource
+  export_WorkersArtifactSource -.-> export_WorkersArtifact
+  export_WorkersAsset["WorkersAsset"]
+  module_src_types_workers_ts --> export_WorkersAsset
+  export_WorkersBinding["WorkersBinding"]
+  module_src_types_workers_ts --> export_WorkersBinding
+  export_WorkersControlPlane["WorkersControlPlane"]
+  module_src_types_workers_ts --> export_WorkersControlPlane
+  export_WorkersControlPlane -.-> export_WorkersControlPlaneRequest
+  export_WorkersControlPlane -.-> export_WorkersDeployRequest
+  export_WorkersControlPlaneRequest["WorkersControlPlaneRequest"]
+  module_src_types_workers_ts --> export_WorkersControlPlaneRequest
+  export_WorkersDeployRequest["WorkersDeployRequest"]
+  module_src_types_workers_ts --> export_WorkersDeployRequest
+  export_WorkersDeployRequest -.-> export_WorkersArtifact
+  export_WorkersDeployRequest -.-> export_WorkersBinding

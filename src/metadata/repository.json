@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "infrastructure",
+  "title": "Ankhorage Workers Infrastructure",
+  "summary": "Implements the Cloudflare Workers and Static Assets hosting adapter for provider-neutral Ankhorage infrastructure.",
+  "purpose": "Deploy a built Worker and its static web assets together and reconcile their Cloudflare control-plane resources without owning API dispatch, authentication, database or application behavior.",
+  "domain": "serverless hosting infrastructure",
+  "responsibilities": [
+    "Own Cloudflare Worker script, Static Assets, variable, secret binding, custom domain and Cron Trigger control-plane lifecycle through the canonical Infra serverless adapter contract."
+  ],
+  "boundaries": [
+    "Does not bundle application code or contain framework-specific business logic.",
+    "Does not own API request dispatch, authentication execution, database operations, Flow execution or Queue, Workflow and Durable Object resources."
+  ],
+  "audience": [
+    "Infrastructure maintainers deploying compute-free Cloudflare Workers applications."
+  ],
+  "architecture": {
+    "role": "Provider adapter package for compute-free Cloudflare Workers hosting.",
+    "invariants": [
+      "Resolved Cloudflare credentials and secret values never enter client assets, diagnostics, manifests or outputs."
+    ]
+  },
+  "constraints": {
+    "limitations": [
+      "Live Cloudflare operations require an explicit control-plane credential reference and are not run by default."
+    ]
+  }
+}

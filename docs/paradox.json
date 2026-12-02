@@ -1,0 +1,2708 @@
+{
+  "packageName": "Ankhorage Workers Infrastructure",
+  "packageId": "@ankhorage/infra-workers",
+  "description": "Implements the Cloudflare Workers and Static Assets hosting adapter for provider-neutral Ankhorage infrastructure.",
+  "purpose": "Deploy a built Worker and its static web assets together and reconcile their Cloudflare control-plane resources without owning API dispatch, authentication, database or application behavior.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
+  "badges": [
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "2563eb"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "value": "v0.0.0",
+      "color": "cb3837"
+    },
+    {
+      "id": "runtime",
+      "label": "runtime",
+      "value": "bun",
+      "color": "f59e0b"
+    },
+    {
+      "id": "typescript",
+      "label": "typescript",
+      "value": "strict",
+      "color": "2563eb"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "prettier",
+      "label": "prettier",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "build",
+      "label": "build",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "value": "configured",
+      "color": "6f42c1"
+    },
+    {
+      "id": "docs",
+      "label": "paradox",
+      "value": "warnings",
+      "color": "ca8a04"
+    }
+  ],
+  "usage": {
+    "packageName": "@ankhorage/infra-workers",
+    "command": null
+  },
+  "usageEntries": [],
+  "exampleCount": 0,
+  "findings": [
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function createFetchWorkersControlPlane has no documentation description.",
+      "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+      "line": 27
+    },
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function createFileArtifactSource has no documentation description.",
+      "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+      "line": 9
+    },
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function createInfraAdapter has no documentation description.",
+      "sourcePath": "src/features/workers/composition/createInfraAdapter.ts",
+      "line": 28
+    }
+  ],
+  "config": null,
+  "entrypoints": ["src/index.ts"],
+  "modules": [
+    {
+      "path": "src/constants/infra.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": ["infraAdapterDescriptor"]
+    },
+    {
+      "path": "src/controlPlane.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts", "src/testing/fixtures.ts"],
+      "exports": []
+    },
+    {
+      "path": "src/destroy.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts", "src/testing/fixtures.ts"],
+      "exports": []
+    },
+    {
+      "path": "src/ensure.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts", "src/testing/fixtures.ts"],
+      "exports": []
+    },
+    {
+      "path": "src/features/workers/adapters/outbound/cloudflareAssets.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "src/types/workers.ts"
+      ],
+      "exports": ["uploadAssetsAsync"]
+    },
+    {
+      "path": "src/features/workers/adapters/outbound/cloudflareDomains.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "src/types/workers.ts"
+      ],
+      "exports": [
+        "attachDomainAsync",
+        "detachDomainAsync",
+        "domainIdsAsync",
+        "hasAny",
+        "listCronsAsync"
+      ]
+    },
+    {
+      "path": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/workers.ts"],
+      "exports": [
+        "emptyAsync",
+        "failure",
+        "FetchLike",
+        "invalidResponse",
+        "isRecord",
+        "Json",
+        "resultAsync",
+        "scriptPath",
+        "sendAsync"
+      ]
+    },
+    {
+      "path": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workers/adapters/outbound/cloudflareAssets.ts",
+        "src/features/workers/adapters/outbound/cloudflareDomains.ts",
+        "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "src/types/workers.ts"
+      ],
+      "exports": ["createFetchWorkersControlPlane"]
+    },
+    {
+      "path": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/workers.ts"],
+      "exports": ["createFileArtifactSource"]
+    },
+    {
+      "path": "src/features/workers/bindings.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/features/workers/support.ts", "src/types/workers.ts"],
+      "exports": ["bindingsAsync", "secretBindingsAsync"]
+    },
+    {
+      "path": "src/features/workers/composition/createInfraAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/infra.ts",
+        "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "src/features/workers/bindings.ts",
+        "src/features/workers/destroy.ts",
+        "src/features/workers/ensure.ts",
+        "src/features/workers/generate.ts",
+        "src/features/workers/status.ts",
+        "src/features/workers/support.ts",
+        "src/types/workers.ts"
+      ],
+      "exports": ["createInfraAdapter"]
+    },
+    {
+      "path": "src/features/workers/destroy.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/features/workers/support.ts"],
+      "exports": ["destroyAsync"]
+    },
+    {
+      "path": "src/features/workers/ensure.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/workers/bindings.ts",
+        "src/features/workers/support.ts",
+        "src/types/workers.ts"
+      ],
+      "exports": ["ensureAsync"]
+    },
+    {
+      "path": "src/features/workers/generate.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/features/workers/support.ts"],
+      "exports": ["generate"]
+    },
+    {
+      "path": "src/features/workers/status.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/features/workers/support.ts"],
+      "exports": ["statusAsync"]
+    },
+    {
+      "path": "src/features/workers/support.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/workers.ts"],
+      "exports": [
+        "Desired",
+        "failure",
+        "identity",
+        "Ports",
+        "requestAsync",
+        "ResourceId",
+        "resourceIds",
+        "scriptName",
+        "wasOwned"
+      ]
+    },
+    {
+      "path": "src/index.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "createFetchWorkersControlPlane",
+        "createFileArtifactSource",
+        "createInfraAdapter",
+        "infraAdapterDescriptor",
+        "WorkersAdapterOptions",
+        "WorkersArtifact",
+        "WorkersArtifactSource",
+        "WorkersAsset",
+        "WorkersBinding",
+        "WorkersControlPlane",
+        "WorkersControlPlaneRequest",
+        "WorkersDeployRequest"
+      ]
+    },
+    {
+      "path": "src/lifecycle.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts", "src/testing/fixtures.ts"],
+      "exports": []
+    },
+    {
+      "path": "src/outputs.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts", "src/testing/fixtures.ts"],
+      "exports": []
+    },
+    {
+      "path": "src/testing/fixtures.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/workers.ts"],
+      "exports": [
+        "artifactSource",
+        "bytes",
+        "context",
+        "desired",
+        "fakeControlPlane",
+        "ledger",
+        "ok",
+        "owned"
+      ]
+    },
+    {
+      "path": "src/types/workers.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "WorkersAdapterOptions",
+        "WorkersArtifact",
+        "WorkersArtifactSource",
+        "WorkersAsset",
+        "WorkersBinding",
+        "WorkersControlPlane",
+        "WorkersControlPlaneRequest",
+        "WorkersDeployRequest"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "createFetchWorkersControlPlane",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["WorkersControlPlane"],
+      "signatures": [
+        {
+          "label": "(fetcher?: FetchLike) => WorkersControlPlane",
+          "parameters": [
+            {
+              "name": "fetcher",
+              "type": "FetchLike",
+              "required": false,
+              "description": null
+            }
+          ],
+          "returnType": "WorkersControlPlane",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createFileArtifactSource",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["WorkersArtifactSource"],
+      "signatures": [
+        {
+          "label": "(projectRoot: string) => WorkersArtifactSource",
+          "parameters": [
+            {
+              "name": "projectRoot",
+              "type": "string",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "WorkersArtifactSource",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createInfraAdapter",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/workers/composition/createInfraAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/workers/composition/createInfraAdapter.ts",
+        "line": 28,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["WorkersAdapterOptions"],
+      "signatures": [
+        {
+          "label": "(options?: WorkersAdapterOptions) => InfraServerlessAdapter<\"workers\">",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "WorkersAdapterOptions",
+              "required": false,
+              "description": null
+            }
+          ],
+          "returnType": "InfraServerlessAdapter<\"workers\">",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "infraAdapterDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/constants/infra.ts",
+      "sourceLocation": {
+        "filePath": "src/constants/infra.ts",
+        "line": 4,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "WorkersAdapterOptions",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/workers.ts",
+      "sourceLocation": {
+        "filePath": "src/types/workers.ts",
+        "line": 76,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["WorkersArtifactSource", "WorkersControlPlane"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "artifactSource",
+          "kind": "property",
+          "type": "WorkersArtifactSource | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "controlPlane",
+          "kind": "property",
+          "type": "WorkersControlPlane | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "projectRoot",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WorkersArtifact",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/workers.ts",
+      "sourceLocation": {
+        "filePath": "src/types/workers.ts",
+        "line": 17,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["WorkersAsset"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "assets",
+          "kind": "property",
+          "type": "readonly WorkersAsset[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "entry",
+          "kind": "property",
+          "type": "Uint8Array<ArrayBufferLike>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "entryName",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WorkersArtifactSource",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/workers.ts",
+      "sourceLocation": {
+        "filePath": "src/types/workers.ts",
+        "line": 69,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["WorkersArtifact"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "readAsync",
+          "kind": "method",
+          "type": "(location: { readonly entry: string; readonly assetsDirectory: string; }) => Promise<InfraResult<WorkersArtifact>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WorkersAsset",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/workers.ts",
+      "sourceLocation": {
+        "filePath": "src/types/workers.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "content",
+          "kind": "property",
+          "type": "Uint8Array<ArrayBufferLike>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WorkersBinding",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/workers.ts",
+      "sourceLocation": {
+        "filePath": "src/types/workers.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "text",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "type",
+          "kind": "property",
+          "type": "\"plain_text\" | \"secret_text\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WorkersControlPlane",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/workers.ts",
+      "sourceLocation": {
+        "filePath": "src/types/workers.ts",
+        "line": 40,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["WorkersControlPlaneRequest", "WorkersDeployRequest"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "attachDomainAsync",
+          "kind": "method",
+          "type": "(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<null>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "deleteScriptAsync",
+          "kind": "method",
+          "type": "(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<null>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "deployAsync",
+          "kind": "method",
+          "type": "(request: WorkersDeployRequest) => Promise<InfraResult<null>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "detachDomainAsync",
+          "kind": "method",
+          "type": "(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<null>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "domainAttachedAsync",
+          "kind": "method",
+          "type": "(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<boolean>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "listCronsAsync",
+          "kind": "method",
+          "type": "(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<readonly string[]>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "scriptExistsAsync",
+          "kind": "method",
+          "type": "(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<boolean>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "setCronsAsync",
+          "kind": "method",
+          "type": "(request: WorkersControlPlaneRequest & { readonly name: string; readonly crons: readonly string[]; }) => Promise<InfraResult<null>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WorkersControlPlaneRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/workers.ts",
+      "sourceLocation": {
+        "filePath": "src/types/workers.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accountId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "signal",
+          "kind": "property",
+          "type": "AbortSignal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "token",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WorkersDeployRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/workers.ts",
+      "sourceLocation": {
+        "filePath": "src/types/workers.ts",
+        "line": 31,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["WorkersArtifact", "WorkersBinding"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accountId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "apiRoutes",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "artifact",
+          "kind": "property",
+          "type": "WorkersArtifact",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "bindings",
+          "kind": "property",
+          "type": "readonly WorkersBinding[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "compatibilityDate",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "signal",
+          "kind": "property",
+          "type": "AbortSignal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "token",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    }
+  ],
+  "components": [],
+  "sourceFunctions": [
+    {
+      "name": "scriptedFetch",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/controlPlane.test.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "uploadAssetsAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "uploadBucketsAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "hashAsset",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "mimeOf",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "listCronsAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "attachDomainAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "detachDomainAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "domainIdsAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasAny",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts",
+        "line": 117,
+        "column": 1
+      }
+    },
+    {
+      "name": "scriptPath",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "emptyAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "resultAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "sendAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "failure",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "unavailable",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalidResponse",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFetchWorkersControlPlane",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "scriptExistsAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "deployAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFileArtifactSource",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "contained",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "listFilesAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "unreadable",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "bindingsAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/bindings.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "secretBindingsAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/bindings.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInfraAdapter",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/composition/createInfraAdapter.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/composition/createInfraAdapter.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "plan",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/composition/createInfraAdapter.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "destroyAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/destroy.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "ensureAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/ensure.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "ensureDomainAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/ensure.ts",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
+      "name": "ownedResources",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/ensure.ts",
+        "line": 93,
+        "column": 1
+      }
+    },
+    {
+      "name": "outputs",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/ensure.ts",
+        "line": 108,
+        "column": 1
+      }
+    },
+    {
+      "name": "generate",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/generate.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "statusAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/status.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "requestAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/support.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "resourceIds",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/support.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "scriptName",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/support.ts",
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "identity",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/support.ts",
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "wasOwned",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/support.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "failure",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/workers/support.ts",
+        "line": 93,
+        "column": 1
+      }
+    },
+    {
+      "name": "ok",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/testing/fixtures.ts",
+        "line": 13,
+        "column": 14
+      }
+    },
+    {
+      "name": "bytes",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/testing/fixtures.ts",
+        "line": 14,
+        "column": 14
+      }
+    },
+    {
+      "name": "owned",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/testing/fixtures.ts",
+        "line": 32,
+        "column": 14
+      }
+    },
+    {
+      "name": "ledger",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/testing/fixtures.ts",
+        "line": 44,
+        "column": 14
+      }
+    },
+    {
+      "name": "context",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/testing/fixtures.ts",
+        "line": 54,
+        "column": 14
+      }
+    },
+    {
+      "name": "fakeControlPlane",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/testing/fixtures.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "step",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/testing/fixtures.ts",
+        "line": 84,
+        "column": 9
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "createFetchWorkersControlPlane",
+      "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+      "symbolName": "createFetchWorkersControlPlane",
+      "description": null,
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createFileArtifactSource",
+      "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+      "symbolName": "createFileArtifactSource",
+      "description": null,
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createInfraAdapter",
+      "sourcePath": "src/features/workers/composition/createInfraAdapter.ts",
+      "symbolName": "createInfraAdapter",
+      "description": null,
+      "isReadme": false
+    }
+  ],
+  "graphs": {
+    "imports": [
+      {
+        "fromPath": "src/controlPlane.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/controlPlane.test.ts"
+      },
+      {
+        "fromPath": "src/controlPlane.test.ts",
+        "toPath": "src/testing/fixtures.ts",
+        "sourcePath": "src/controlPlane.test.ts"
+      },
+      {
+        "fromPath": "src/destroy.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/destroy.test.ts"
+      },
+      {
+        "fromPath": "src/destroy.test.ts",
+        "toPath": "src/testing/fixtures.ts",
+        "sourcePath": "src/destroy.test.ts"
+      },
+      {
+        "fromPath": "src/ensure.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/ensure.test.ts"
+      },
+      {
+        "fromPath": "src/ensure.test.ts",
+        "toPath": "src/testing/fixtures.ts",
+        "sourcePath": "src/ensure.test.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/constants/infra.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/workers/composition/createInfraAdapter.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/workers.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/lifecycle.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromPath": "src/lifecycle.test.ts",
+        "toPath": "src/testing/fixtures.ts",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromPath": "src/outputs.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/outputs.test.ts"
+      },
+      {
+        "fromPath": "src/outputs.test.ts",
+        "toPath": "src/testing/fixtures.ts",
+        "sourcePath": "src/outputs.test.ts"
+      },
+      {
+        "fromPath": "src/testing/fixtures.ts",
+        "toPath": "src/types/workers.ts",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromPath": "src/features/workers/bindings.ts",
+        "toPath": "src/types/workers.ts",
+        "sourcePath": "src/features/workers/bindings.ts"
+      },
+      {
+        "fromPath": "src/features/workers/bindings.ts",
+        "toPath": "src/features/workers/support.ts",
+        "sourcePath": "src/features/workers/bindings.ts"
+      },
+      {
+        "fromPath": "src/features/workers/destroy.ts",
+        "toPath": "src/features/workers/support.ts",
+        "sourcePath": "src/features/workers/destroy.ts"
+      },
+      {
+        "fromPath": "src/features/workers/ensure.ts",
+        "toPath": "src/types/workers.ts",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromPath": "src/features/workers/ensure.ts",
+        "toPath": "src/features/workers/bindings.ts",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromPath": "src/features/workers/ensure.ts",
+        "toPath": "src/features/workers/support.ts",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromPath": "src/features/workers/generate.ts",
+        "toPath": "src/features/workers/support.ts",
+        "sourcePath": "src/features/workers/generate.ts"
+      },
+      {
+        "fromPath": "src/features/workers/status.ts",
+        "toPath": "src/features/workers/support.ts",
+        "sourcePath": "src/features/workers/status.ts"
+      },
+      {
+        "fromPath": "src/features/workers/support.ts",
+        "toPath": "src/types/workers.ts",
+        "sourcePath": "src/features/workers/support.ts"
+      },
+      {
+        "fromPath": "src/features/workers/composition/createInfraAdapter.ts",
+        "toPath": "src/constants/infra.ts",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/workers/composition/createInfraAdapter.ts",
+        "toPath": "src/types/workers.ts",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/workers/composition/createInfraAdapter.ts",
+        "toPath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/workers/composition/createInfraAdapter.ts",
+        "toPath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/workers/composition/createInfraAdapter.ts",
+        "toPath": "src/features/workers/bindings.ts",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/workers/composition/createInfraAdapter.ts",
+        "toPath": "src/features/workers/destroy.ts",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/workers/composition/createInfraAdapter.ts",
+        "toPath": "src/features/workers/ensure.ts",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/workers/composition/createInfraAdapter.ts",
+        "toPath": "src/features/workers/generate.ts",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/workers/composition/createInfraAdapter.ts",
+        "toPath": "src/features/workers/status.ts",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/workers/composition/createInfraAdapter.ts",
+        "toPath": "src/features/workers/support.ts",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/workers/adapters/outbound/cloudflareAssets.ts",
+        "toPath": "src/types/workers.ts",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromPath": "src/features/workers/adapters/outbound/cloudflareAssets.ts",
+        "toPath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromPath": "src/features/workers/adapters/outbound/cloudflareDomains.ts",
+        "toPath": "src/types/workers.ts",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromPath": "src/features/workers/adapters/outbound/cloudflareDomains.ts",
+        "toPath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromPath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "toPath": "src/types/workers.ts",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts"
+      },
+      {
+        "fromPath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "toPath": "src/types/workers.ts",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromPath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "toPath": "src/features/workers/adapters/outbound/cloudflareAssets.ts",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromPath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "toPath": "src/features/workers/adapters/outbound/cloudflareDomains.ts",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromPath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "toPath": "src/features/workers/adapters/outbound/cloudflareHttp.ts",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromPath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "toPath": "src/types/workers.ts",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "src/controlPlane.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/controlPlane.test.ts"
+      },
+      {
+        "fromSymbol": "src/controlPlane.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/controlPlane.test.ts"
+      },
+      {
+        "fromSymbol": "src/controlPlane.test.ts",
+        "toSymbol": "deployAsync",
+        "callExpression": "createFetchWorkersControlPlane(scriptedFetch(calls)).deployAsync",
+        "sourcePath": "src/controlPlane.test.ts"
+      },
+      {
+        "fromSymbol": "src/controlPlane.test.ts",
+        "toSymbol": "createFetchWorkersControlPlane",
+        "callExpression": "createFetchWorkersControlPlane",
+        "sourcePath": "src/controlPlane.test.ts"
+      },
+      {
+        "fromSymbol": "src/controlPlane.test.ts",
+        "toSymbol": "scriptedFetch",
+        "callExpression": "scriptedFetch",
+        "sourcePath": "src/controlPlane.test.ts"
+      },
+      {
+        "fromSymbol": "src/controlPlane.test.ts",
+        "toSymbol": "bytes",
+        "callExpression": "bytes",
+        "sourcePath": "src/controlPlane.test.ts"
+      },
+      {
+        "fromSymbol": "src/controlPlane.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/controlPlane.test.ts"
+      },
+      {
+        "fromSymbol": "src/controlPlane.test.ts",
+        "toSymbol": "scriptExistsAsync",
+        "callExpression": "controlPlane.scriptExistsAsync",
+        "sourcePath": "src/controlPlane.test.ts"
+      },
+      {
+        "fromSymbol": "src/destroy.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/destroy.test.ts"
+      },
+      {
+        "fromSymbol": "src/destroy.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/destroy.test.ts"
+      },
+      {
+        "fromSymbol": "src/destroy.test.ts",
+        "toSymbol": "fakeControlPlane",
+        "callExpression": "fakeControlPlane",
+        "sourcePath": "src/destroy.test.ts"
+      },
+      {
+        "fromSymbol": "src/destroy.test.ts",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/destroy.test.ts"
+      },
+      {
+        "fromSymbol": "src/destroy.test.ts",
+        "toSymbol": "context",
+        "callExpression": "context",
+        "sourcePath": "src/destroy.test.ts"
+      },
+      {
+        "fromSymbol": "src/destroy.test.ts",
+        "toSymbol": "ledger",
+        "callExpression": "ledger",
+        "sourcePath": "src/destroy.test.ts"
+      },
+      {
+        "fromSymbol": "src/destroy.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/destroy.test.ts"
+      },
+      {
+        "fromSymbol": "src/destroy.test.ts",
+        "toSymbol": "owned",
+        "callExpression": "owned",
+        "sourcePath": "src/destroy.test.ts"
+      },
+      {
+        "fromSymbol": "src/ensure.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/ensure.test.ts"
+      },
+      {
+        "fromSymbol": "src/ensure.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/ensure.test.ts"
+      },
+      {
+        "fromSymbol": "src/ensure.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/ensure.test.ts"
+      },
+      {
+        "fromSymbol": "src/ensure.test.ts",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/ensure.test.ts"
+      },
+      {
+        "fromSymbol": "src/ensure.test.ts",
+        "toSymbol": "fakeControlPlane",
+        "callExpression": "fakeControlPlane",
+        "sourcePath": "src/ensure.test.ts"
+      },
+      {
+        "fromSymbol": "src/ensure.test.ts",
+        "toSymbol": "context",
+        "callExpression": "context",
+        "sourcePath": "src/ensure.test.ts"
+      },
+      {
+        "fromSymbol": "src/ensure.test.ts",
+        "toSymbol": "ledger",
+        "callExpression": "ledger",
+        "sourcePath": "src/ensure.test.ts"
+      },
+      {
+        "fromSymbol": "src/lifecycle.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/lifecycle.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/lifecycle.test.ts",
+        "toSymbol": "fakeControlPlane",
+        "callExpression": "fakeControlPlane",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/lifecycle.test.ts",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/lifecycle.test.ts",
+        "toSymbol": "context",
+        "callExpression": "context",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/lifecycle.test.ts",
+        "toSymbol": "ledger",
+        "callExpression": "ledger",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/lifecycle.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "bytes",
+        "callExpression": "bytes",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "resolveAsync",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/lifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/outputs.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/outputs.test.ts"
+      },
+      {
+        "fromSymbol": "src/outputs.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/outputs.test.ts"
+      },
+      {
+        "fromSymbol": "src/outputs.test.ts",
+        "toSymbol": "fakeControlPlane",
+        "callExpression": "fakeControlPlane",
+        "sourcePath": "src/outputs.test.ts"
+      },
+      {
+        "fromSymbol": "src/outputs.test.ts",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/outputs.test.ts"
+      },
+      {
+        "fromSymbol": "src/outputs.test.ts",
+        "toSymbol": "context",
+        "callExpression": "context",
+        "sourcePath": "src/outputs.test.ts"
+      },
+      {
+        "fromSymbol": "src/outputs.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/outputs.test.ts"
+      },
+      {
+        "fromSymbol": "findAsync",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "resolveAsync",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "persistAsync",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "bytes",
+        "callExpression": "bytes",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "src/testing/fixtures.ts",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "scriptExistsAsync",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "deployAsync",
+        "toSymbol": "__function",
+        "callExpression": "step('deploy')",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "deployAsync",
+        "toSymbol": "step",
+        "callExpression": "step",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "fakeControlPlane",
+        "toSymbol": "step",
+        "callExpression": "step",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "listCronsAsync",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "domainAttachedAsync",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/testing/fixtures.ts"
+      },
+      {
+        "fromSymbol": "bindingsAsync",
+        "toSymbol": "secretBindingsAsync",
+        "callExpression": "secretBindingsAsync",
+        "sourcePath": "src/features/workers/bindings.ts"
+      },
+      {
+        "fromSymbol": "secretBindingsAsync",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/workers/bindings.ts"
+      },
+      {
+        "fromSymbol": "destroyAsync",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/workers/destroy.ts"
+      },
+      {
+        "fromSymbol": "destroyAsync",
+        "toSymbol": "wasOwned",
+        "callExpression": "wasOwned",
+        "sourcePath": "src/features/workers/destroy.ts"
+      },
+      {
+        "fromSymbol": "destroyAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "requestAsync",
+        "sourcePath": "src/features/workers/destroy.ts"
+      },
+      {
+        "fromSymbol": "destroyAsync",
+        "toSymbol": "scriptName",
+        "callExpression": "scriptName",
+        "sourcePath": "src/features/workers/destroy.ts"
+      },
+      {
+        "fromSymbol": "destroyAsync",
+        "toSymbol": "detachDomainAsync",
+        "callExpression": "ports.controlPlane.detachDomainAsync",
+        "sourcePath": "src/features/workers/destroy.ts"
+      },
+      {
+        "fromSymbol": "destroyAsync",
+        "toSymbol": "deleteScriptAsync",
+        "callExpression": "ports.controlPlane.deleteScriptAsync",
+        "sourcePath": "src/features/workers/destroy.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "requestAsync",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "scriptName",
+        "callExpression": "scriptName",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "scriptExistsAsync",
+        "callExpression": "ports.controlPlane.scriptExistsAsync",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "wasOwned",
+        "callExpression": "wasOwned",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "readAsync",
+        "callExpression": "ports.artifactSource.readAsync",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "bindingsAsync",
+        "callExpression": "bindingsAsync",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "deployAsync",
+        "callExpression": "ports.controlPlane.deployAsync",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "setCronsAsync",
+        "callExpression": "ports.controlPlane.setCronsAsync",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "ensureDomainAsync",
+        "callExpression": "ensureDomainAsync",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "ownedResources",
+        "callExpression": "ownedResources",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "outputs",
+        "callExpression": "outputs",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureDomainAsync",
+        "toSymbol": "domainAttachedAsync",
+        "callExpression": "controlPlane.domainAttachedAsync",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureDomainAsync",
+        "toSymbol": "wasOwned",
+        "callExpression": "wasOwned",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureDomainAsync",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ensureDomainAsync",
+        "toSymbol": "attachDomainAsync",
+        "callExpression": "controlPlane.attachDomainAsync",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "ownedResources",
+        "toSymbol": "resourceIds",
+        "callExpression": "resourceIds",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "src/features/workers/ensure.ts",
+        "toSymbol": "identity",
+        "callExpression": "identity",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "outputs",
+        "toSymbol": "identity",
+        "callExpression": "identity",
+        "sourcePath": "src/features/workers/ensure.ts"
+      },
+      {
+        "fromSymbol": "generate",
+        "toSymbol": "scriptName",
+        "callExpression": "scriptName",
+        "sourcePath": "src/features/workers/generate.ts"
+      },
+      {
+        "fromSymbol": "generate",
+        "toSymbol": "identity",
+        "callExpression": "identity",
+        "sourcePath": "src/features/workers/generate.ts"
+      },
+      {
+        "fromSymbol": "statusAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "requestAsync",
+        "sourcePath": "src/features/workers/status.ts"
+      },
+      {
+        "fromSymbol": "statusAsync",
+        "toSymbol": "scriptName",
+        "callExpression": "scriptName",
+        "sourcePath": "src/features/workers/status.ts"
+      },
+      {
+        "fromSymbol": "statusAsync",
+        "toSymbol": "scriptExistsAsync",
+        "callExpression": "ports.controlPlane.scriptExistsAsync",
+        "sourcePath": "src/features/workers/status.ts"
+      },
+      {
+        "fromSymbol": "statusAsync",
+        "toSymbol": "identity",
+        "callExpression": "identity",
+        "sourcePath": "src/features/workers/status.ts"
+      },
+      {
+        "fromSymbol": "statusAsync",
+        "toSymbol": "listCronsAsync",
+        "callExpression": "ports.controlPlane.listCronsAsync",
+        "sourcePath": "src/features/workers/status.ts"
+      },
+      {
+        "fromSymbol": "statusAsync",
+        "toSymbol": "domainAttachedAsync",
+        "callExpression": "ports.controlPlane.domainAttachedAsync",
+        "sourcePath": "src/features/workers/status.ts"
+      },
+      {
+        "fromSymbol": "requestAsync",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/workers/support.ts"
+      },
+      {
+        "fromSymbol": "createInfraAdapter",
+        "toSymbol": "createFetchWorkersControlPlane",
+        "callExpression": "createFetchWorkersControlPlane",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "createInfraAdapter",
+        "toSymbol": "createFileArtifactSource",
+        "callExpression": "createFileArtifactSource",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "validateAsync",
+        "toSymbol": "validateAsync",
+        "callExpression": "validateAsync",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "planAsync",
+        "toSymbol": "plan",
+        "callExpression": "plan",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "ensureAsync",
+        "toSymbol": "ensureAsync",
+        "callExpression": "ensureAsync",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "statusAsync",
+        "toSymbol": "statusAsync",
+        "callExpression": "statusAsync",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "destroyAsync",
+        "toSymbol": "destroyAsync",
+        "callExpression": "destroyAsync",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "generateAsync",
+        "toSymbol": "generate",
+        "callExpression": "generate",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "validateAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "requestAsync",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "validateAsync",
+        "toSymbol": "readAsync",
+        "callExpression": "ports.artifactSource.readAsync",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "validateAsync",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "validateAsync",
+        "toSymbol": "secretBindingsAsync",
+        "callExpression": "secretBindingsAsync",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "plan",
+        "toSymbol": "resourceIds",
+        "callExpression": "resourceIds",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/workers/composition/createInfraAdapter.ts",
+        "toSymbol": "wasOwned",
+        "callExpression": "wasOwned",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/workers/composition/createInfraAdapter.ts",
+        "toSymbol": "identity",
+        "callExpression": "identity",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/workers/adapters/outbound/cloudflareAssets.ts",
+        "toSymbol": "hashAsset",
+        "callExpression": "hashAsset",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "uploadAssetsAsync",
+        "toSymbol": "resultAsync",
+        "callExpression": "resultAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "uploadAssetsAsync",
+        "toSymbol": "scriptPath",
+        "callExpression": "scriptPath",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "uploadAssetsAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "uploadAssetsAsync",
+        "toSymbol": "invalidResponse",
+        "callExpression": "invalidResponse",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "uploadAssetsAsync",
+        "toSymbol": "uploadBucketsAsync",
+        "callExpression": "uploadBucketsAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "uploadBucketsAsync",
+        "toSymbol": "invalidResponse",
+        "callExpression": "invalidResponse",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "uploadBucketsAsync",
+        "toSymbol": "mimeOf",
+        "callExpression": "mimeOf",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "uploadBucketsAsync",
+        "toSymbol": "resultAsync",
+        "callExpression": "resultAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "uploadBucketsAsync",
+        "toSymbol": "uploadBucketsAsync",
+        "callExpression": "uploadBucketsAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "uploadBucketsAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "hashAsset",
+        "toSymbol": "createHash",
+        "callExpression": "createHash",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "hashAsset",
+        "toSymbol": "extname",
+        "callExpression": "extname",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "mimeOf",
+        "toSymbol": "extname",
+        "callExpression": "extname",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareAssets.ts"
+      },
+      {
+        "fromSymbol": "listCronsAsync",
+        "toSymbol": "resultAsync",
+        "callExpression": "resultAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "listCronsAsync",
+        "toSymbol": "scriptPath",
+        "callExpression": "scriptPath",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "listCronsAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "src/features/workers/adapters/outbound/cloudflareDomains.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "listCronsAsync",
+        "toSymbol": "invalidResponse",
+        "callExpression": "invalidResponse",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "attachDomainAsync",
+        "toSymbol": "resultAsync",
+        "callExpression": "resultAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "attachDomainAsync",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "attachDomainAsync",
+        "toSymbol": "emptyAsync",
+        "callExpression": "emptyAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "detachDomainAsync",
+        "toSymbol": "domainIdsAsync",
+        "callExpression": "domainIdsAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "detachDomainAsync",
+        "toSymbol": "emptyAsync",
+        "callExpression": "emptyAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "domainIdsAsync",
+        "toSymbol": "resultAsync",
+        "callExpression": "resultAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "domainIdsAsync",
+        "toSymbol": "invalidResponse",
+        "callExpression": "invalidResponse",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareDomains.ts"
+      },
+      {
+        "fromSymbol": "emptyAsync",
+        "toSymbol": "sendAsync",
+        "callExpression": "sendAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts"
+      },
+      {
+        "fromSymbol": "resultAsync",
+        "toSymbol": "sendAsync",
+        "callExpression": "sendAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts"
+      },
+      {
+        "fromSymbol": "resultAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts"
+      },
+      {
+        "fromSymbol": "resultAsync",
+        "toSymbol": "invalidResponse",
+        "callExpression": "invalidResponse",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts"
+      },
+      {
+        "fromSymbol": "sendAsync",
+        "toSymbol": "fetcher",
+        "callExpression": "fetcher",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts"
+      },
+      {
+        "fromSymbol": "sendAsync",
+        "toSymbol": "unavailable",
+        "callExpression": "unavailable",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts"
+      },
+      {
+        "fromSymbol": "unavailable",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts"
+      },
+      {
+        "fromSymbol": "invalidResponse",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/workers/adapters/outbound/cloudflareHttp.ts"
+      },
+      {
+        "fromSymbol": "scriptExistsAsync",
+        "toSymbol": "scriptExistsAsync",
+        "callExpression": "scriptExistsAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "deployAsync",
+        "toSymbol": "deployAsync",
+        "callExpression": "deployAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "deleteScriptAsync",
+        "toSymbol": "emptyAsync",
+        "callExpression": "emptyAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "deleteScriptAsync",
+        "toSymbol": "scriptPath",
+        "callExpression": "scriptPath",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "listCronsAsync",
+        "toSymbol": "listCronsAsync",
+        "callExpression": "listCronsAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "setCronsAsync",
+        "toSymbol": "emptyAsync",
+        "callExpression": "emptyAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "setCronsAsync",
+        "toSymbol": "scriptPath",
+        "callExpression": "scriptPath",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "domainAttachedAsync",
+        "toSymbol": "domainIdsAsync",
+        "callExpression": "domainIdsAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "attachDomainAsync",
+        "toSymbol": "attachDomainAsync",
+        "callExpression": "attachDomainAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "detachDomainAsync",
+        "toSymbol": "detachDomainAsync",
+        "callExpression": "detachDomainAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "scriptExistsAsync",
+        "toSymbol": "resultAsync",
+        "callExpression": "resultAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "scriptExistsAsync",
+        "toSymbol": "invalidResponse",
+        "callExpression": "invalidResponse",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "deployAsync",
+        "toSymbol": "uploadAssetsAsync",
+        "callExpression": "uploadAssetsAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "deployAsync",
+        "toSymbol": "sendAsync",
+        "callExpression": "sendAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "deployAsync",
+        "toSymbol": "scriptPath",
+        "callExpression": "scriptPath",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "contained",
+        "callExpression": "contained",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "listFilesAsync",
+        "callExpression": "listFilesAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      },
+      {
+        "fromSymbol": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "basename",
+        "callExpression": "basename",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "unreadable",
+        "callExpression": "unreadable",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      },
+      {
+        "fromSymbol": "contained",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      },
+      {
+        "fromSymbol": "listFilesAsync",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      },
+      {
+        "fromSymbol": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "toSymbol": "listFilesAsync",
+        "callExpression": "listFilesAsync",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      },
+      {
+        "fromSymbol": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "createFetchWorkersControlPlane",
+        "toType": "FetchLike",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "createFetchWorkersControlPlane",
+        "toType": "WorkersControlPlane",
+        "sourcePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
+      },
+      {
+        "fromSymbol": "createFileArtifactSource",
+        "toType": "WorkersArtifactSource",
+        "sourcePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts"
+      },
+      {
+        "fromSymbol": "createInfraAdapter",
+        "toType": "InfraServerlessAdapter",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "createInfraAdapter",
+        "toType": "WorkersAdapterOptions",
+        "sourcePath": "src/features/workers/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "WorkersAdapterOptions",
+        "toType": "WorkersArtifactSource",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersAdapterOptions",
+        "toType": "WorkersControlPlane",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersArtifact",
+        "toType": "ArrayBufferLike",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersArtifact",
+        "toType": "Uint8Array",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersArtifact",
+        "toType": "WorkersAsset",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersArtifactSource",
+        "toType": "InfraResult",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersArtifactSource",
+        "toType": "WorkersArtifact",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersAsset",
+        "toType": "ArrayBufferLike",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersAsset",
+        "toType": "Uint8Array",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersControlPlane",
+        "toType": "InfraResult",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersControlPlane",
+        "toType": "WorkersControlPlaneRequest",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersControlPlane",
+        "toType": "WorkersDeployRequest",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersControlPlaneRequest",
+        "toType": "AbortSignal",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersDeployRequest",
+        "toType": "AbortSignal",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersDeployRequest",
+        "toType": "WorkersArtifact",
+        "sourcePath": "src/types/workers.ts"
+      },
+      {
+        "fromSymbol": "WorkersDeployRequest",
+        "toType": "WorkersBinding",
+        "sourcePath": "src/types/workers.ts"
+      }
+    ],
+    "componentComposition": []
+  }
+}
