@@ -13,12 +13,8 @@
       "line": 27,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "WorkersControlPlane"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersControlPlane"],
     "signatures": [
       {
         "label": "(fetcher?: FetchLike) => WorkersControlPlane",
@@ -51,12 +47,8 @@
       "line": 9,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "WorkersArtifactSource"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersArtifactSource"],
     "signatures": [
       {
         "label": "(projectRoot: string) => WorkersArtifactSource",
@@ -89,12 +81,8 @@
       "line": 28,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "WorkersAdapterOptions"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersAdapterOptions"],
     "signatures": [
       {
         "label": "(options?: WorkersAdapterOptions) => InfraServerlessAdapter<\"workers\">",
@@ -127,9 +115,7 @@
       "line": 4,
       "column": 14
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
+    "exportPaths": ["src/index.ts"],
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
@@ -149,13 +135,8 @@
       "line": 76,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "WorkersArtifactSource",
-      "WorkersControlPlane"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersArtifactSource", "WorkersControlPlane"],
     "signatures": [],
     "members": [
       {
@@ -196,12 +177,8 @@
       "line": 17,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "WorkersAsset"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersAsset"],
     "signatures": [],
     "members": [
       {
@@ -242,12 +219,8 @@
       "line": 69,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "WorkersArtifact"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersArtifact"],
     "signatures": [],
     "members": [
       {
@@ -274,9 +247,7 @@
       "line": 11,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
+    "exportPaths": ["src/index.ts"],
     "relatedSymbols": [],
     "signatures": [],
     "members": [
@@ -311,9 +282,7 @@
       "line": 24,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
+    "exportPaths": ["src/index.ts"],
     "relatedSymbols": [],
     "signatures": [],
     "members": [
@@ -355,13 +324,8 @@
       "line": 40,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "WorkersControlPlaneRequest",
-      "WorkersDeployRequest"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersControlPlaneRequest", "WorkersDeployRequest"],
     "signatures": [],
     "members": [
       {
@@ -437,9 +401,7 @@
       "line": 4,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
+    "exportPaths": ["src/index.ts"],
     "relatedSymbols": [],
     "signatures": [],
     "members": [
@@ -481,13 +443,8 @@
       "line": 31,
       "column": 1
     },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [
-      "WorkersArtifact",
-      "WorkersBinding"
-    ],
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersArtifact", "WorkersBinding"],
     "signatures": [],
     "members": [
       {
