@@ -1,0 +1,509 @@
+[
+  {
+    "name": "createFetchWorkersControlPlane",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+    "sourceLocation": {
+      "filePath": "src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersControlPlane"],
+    "signatures": [
+      {
+        "label": "(fetcher?: FetchLike) => WorkersControlPlane",
+        "parameters": [
+          {
+            "name": "fetcher",
+            "type": "FetchLike",
+            "required": false,
+            "description": null
+          }
+        ],
+        "returnType": "WorkersControlPlane",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createFileArtifactSource",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+    "sourceLocation": {
+      "filePath": "src/features/workers/adapters/outbound/createFileArtifactSource.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersArtifactSource"],
+    "signatures": [
+      {
+        "label": "(projectRoot: string) => WorkersArtifactSource",
+        "parameters": [
+          {
+            "name": "projectRoot",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "WorkersArtifactSource",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createInfraAdapter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/workers/composition/createInfraAdapter.ts",
+    "sourceLocation": {
+      "filePath": "src/features/workers/composition/createInfraAdapter.ts",
+      "line": 28,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersAdapterOptions"],
+    "signatures": [
+      {
+        "label": "(options?: WorkersAdapterOptions) => InfraServerlessAdapter<\"workers\">",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "WorkersAdapterOptions",
+            "required": false,
+            "description": null
+          }
+        ],
+        "returnType": "InfraServerlessAdapter<\"workers\">",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "infraAdapterDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/constants/infra.ts",
+    "sourceLocation": {
+      "filePath": "src/constants/infra.ts",
+      "line": 4,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "WorkersAdapterOptions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workers.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workers.ts",
+      "line": 76,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersArtifactSource", "WorkersControlPlane"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "artifactSource",
+        "kind": "property",
+        "type": "WorkersArtifactSource | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "controlPlane",
+        "kind": "property",
+        "type": "WorkersControlPlane | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "projectRoot",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WorkersArtifact",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workers.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workers.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersAsset"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "assets",
+        "kind": "property",
+        "type": "readonly WorkersAsset[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "entry",
+        "kind": "property",
+        "type": "Uint8Array<ArrayBufferLike>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "entryName",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WorkersArtifactSource",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workers.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workers.ts",
+      "line": 69,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersArtifact"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "readAsync",
+        "kind": "method",
+        "type": "(location: { readonly entry: string; readonly assetsDirectory: string; }) => Promise<InfraResult<WorkersArtifact>>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WorkersAsset",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workers.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workers.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "content",
+        "kind": "property",
+        "type": "Uint8Array<ArrayBufferLike>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "path",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WorkersBinding",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workers.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workers.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "text",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "type",
+        "kind": "property",
+        "type": "\"plain_text\" | \"secret_text\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WorkersControlPlane",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workers.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workers.ts",
+      "line": 40,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersControlPlaneRequest", "WorkersDeployRequest"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "attachDomainAsync",
+        "kind": "method",
+        "type": "(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "deleteScriptAsync",
+        "kind": "method",
+        "type": "(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "deployAsync",
+        "kind": "method",
+        "type": "(request: WorkersDeployRequest) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "detachDomainAsync",
+        "kind": "method",
+        "type": "(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "domainAttachedAsync",
+        "kind": "method",
+        "type": "(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<boolean>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "listCronsAsync",
+        "kind": "method",
+        "type": "(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<readonly string[]>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "scriptExistsAsync",
+        "kind": "method",
+        "type": "(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<boolean>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "setCronsAsync",
+        "kind": "method",
+        "type": "(request: WorkersControlPlaneRequest & { readonly name: string; readonly crons: readonly string[]; }) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WorkersControlPlaneRequest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workers.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workers.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accountId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "signal",
+        "kind": "property",
+        "type": "AbortSignal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "token",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "WorkersDeployRequest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/workers.ts",
+    "sourceLocation": {
+      "filePath": "src/types/workers.ts",
+      "line": 31,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["WorkersArtifact", "WorkersBinding"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accountId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "apiRoutes",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "artifact",
+        "kind": "property",
+        "type": "WorkersArtifact",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "bindings",
+        "kind": "property",
+        "type": "readonly WorkersBinding[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "compatibilityDate",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "signal",
+        "kind": "property",
+        "type": "AbortSignal | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "token",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  }
+]
