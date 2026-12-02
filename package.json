@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/infra-workers",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Cloudflare Workers and Static Assets hosting adapter for provider-neutral Ankhorage infrastructure.",
   "license": "MIT",
   "homepage": "https://github.com/ankhorage/infra-workers#readme",

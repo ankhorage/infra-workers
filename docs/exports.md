@@ -50,11 +50,11 @@ Source: `src/types/workers.ts:76:1`
 
 ### Members
 
-| Name           | Kind     | Type                                 | Required | Description |
-| -------------- | -------- | ------------------------------------ | -------- | ----------- |
-| artifactSource | property | `WorkersArtifactSource \| undefined` | no       |             |
-| controlPlane   | property | `WorkersControlPlane \| undefined`   | no       |             |
-| projectRoot    | property | `string \| undefined`                | no       |             |
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| artifactSource | property | `WorkersArtifactSource \| undefined` | no |  |
+| controlPlane | property | `WorkersControlPlane \| undefined` | no |  |
+| projectRoot | property | `string \| undefined` | no |  |
 
 ## WorkersArtifact
 
@@ -64,11 +64,11 @@ Source: `src/types/workers.ts:17:1`
 
 ### Members
 
-| Name      | Kind     | Type                          | Required | Description |
-| --------- | -------- | ----------------------------- | -------- | ----------- |
-| assets    | property | `readonly WorkersAsset[]`     | yes      |             |
-| entry     | property | `Uint8Array<ArrayBufferLike>` | yes      |             |
-| entryName | property | `string`                      | yes      |             |
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| assets | property | `readonly WorkersAsset[]` | yes |  |
+| entry | property | `Uint8Array<ArrayBufferLike>` | yes |  |
+| entryName | property | `string` | yes |  |
 
 ## WorkersArtifactSource
 
@@ -78,9 +78,9 @@ Source: `src/types/workers.ts:69:1`
 
 ### Members
 
-| Name      | Kind   | Type                                                                                                                 | Required | Description |
-| --------- | ------ | -------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
-| readAsync | method | `(location: { readonly entry: string; readonly assetsDirectory: string; }) => Promise<InfraResult<WorkersArtifact>>` | yes      |             |
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| readAsync | method | `(location: { readonly entry: string; readonly assetsDirectory: string; }) => Promise<InfraResult<WorkersArtifact>>` | yes |  |
 
 ## WorkersAsset
 
@@ -90,10 +90,10 @@ Source: `src/types/workers.ts:11:1`
 
 ### Members
 
-| Name    | Kind     | Type                          | Required | Description |
-| ------- | -------- | ----------------------------- | -------- | ----------- |
-| content | property | `Uint8Array<ArrayBufferLike>` | yes      |             |
-| path    | property | `string`                      | yes      |             |
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| content | property | `Uint8Array<ArrayBufferLike>` | yes |  |
+| path | property | `string` | yes |  |
 
 ## WorkersBinding
 
@@ -103,11 +103,11 @@ Source: `src/types/workers.ts:24:1`
 
 ### Members
 
-| Name | Kind     | Type                            | Required | Description |
-| ---- | -------- | ------------------------------- | -------- | ----------- |
-| name | property | `string`                        | yes      |             |
-| text | property | `string`                        | yes      |             |
-| type | property | `"plain_text" \| "secret_text"` | yes      |             |
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| name | property | `string` | yes |  |
+| text | property | `string` | yes |  |
+| type | property | `"plain_text" \| "secret_text"` | yes |  |
 
 ## WorkersControlPlane
 
@@ -117,16 +117,16 @@ Source: `src/types/workers.ts:40:1`
 
 ### Members
 
-| Name                | Kind   | Type                                                                                                                                  | Required | Description |
-| ------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
-| attachDomainAsync   | method | `(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<null>>`         | yes      |             |
-| deleteScriptAsync   | method | `(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<null>>`                                    | yes      |             |
-| deployAsync         | method | `(request: WorkersDeployRequest) => Promise<InfraResult<null>>`                                                                       | yes      |             |
-| detachDomainAsync   | method | `(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<null>>`         | yes      |             |
-| domainAttachedAsync | method | `(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<boolean>>`      | yes      |             |
-| listCronsAsync      | method | `(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<readonly string[]>>`                       | yes      |             |
-| scriptExistsAsync   | method | `(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<boolean>>`                                 | yes      |             |
-| setCronsAsync       | method | `(request: WorkersControlPlaneRequest & { readonly name: string; readonly crons: readonly string[]; }) => Promise<InfraResult<null>>` | yes      |             |
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attachDomainAsync | method | `(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<null>>` | yes |  |
+| deleteScriptAsync | method | `(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<null>>` | yes |  |
+| deployAsync | method | `(request: WorkersDeployRequest) => Promise<InfraResult<null>>` | yes |  |
+| detachDomainAsync | method | `(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<null>>` | yes |  |
+| domainAttachedAsync | method | `(request: WorkersControlPlaneRequest & { readonly name: string; readonly hostname: string; }) => Promise<InfraResult<boolean>>` | yes |  |
+| listCronsAsync | method | `(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<readonly string[]>>` | yes |  |
+| scriptExistsAsync | method | `(request: WorkersControlPlaneRequest & { readonly name: string; }) => Promise<InfraResult<boolean>>` | yes |  |
+| setCronsAsync | method | `(request: WorkersControlPlaneRequest & { readonly name: string; readonly crons: readonly string[]; }) => Promise<InfraResult<null>>` | yes |  |
 
 ## WorkersControlPlaneRequest
 
@@ -136,11 +136,11 @@ Source: `src/types/workers.ts:4:1`
 
 ### Members
 
-| Name      | Kind     | Type                       | Required | Description |
-| --------- | -------- | -------------------------- | -------- | ----------- |
-| accountId | property | `string`                   | yes      |             |
-| signal    | property | `AbortSignal \| undefined` | no       |             |
-| token     | property | `string`                   | yes      |             |
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accountId | property | `string` | yes |  |
+| signal | property | `AbortSignal \| undefined` | no |  |
+| token | property | `string` | yes |  |
 
 ## WorkersDeployRequest
 
@@ -150,13 +150,13 @@ Source: `src/types/workers.ts:31:1`
 
 ### Members
 
-| Name              | Kind     | Type                        | Required | Description |
-| ----------------- | -------- | --------------------------- | -------- | ----------- |
-| accountId         | property | `string`                    | yes      |             |
-| apiRoutes         | property | `readonly string[]`         | yes      |             |
-| artifact          | property | `WorkersArtifact`           | yes      |             |
-| bindings          | property | `readonly WorkersBinding[]` | yes      |             |
-| compatibilityDate | property | `string`                    | yes      |             |
-| name              | property | `string`                    | yes      |             |
-| signal            | property | `AbortSignal \| undefined`  | no       |             |
-| token             | property | `string`                    | yes      |             |
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accountId | property | `string` | yes |  |
+| apiRoutes | property | `readonly string[]` | yes |  |
+| artifact | property | `WorkersArtifact` | yes |  |
+| bindings | property | `readonly WorkersBinding[]` | yes |  |
+| compatibilityDate | property | `string` | yes |  |
+| name | property | `string` | yes |  |
+| signal | property | `AbortSignal \| undefined` | no |  |
+| token | property | `string` | yes |  |

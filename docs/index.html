@@ -7,37 +7,16 @@
     <style>
       :root {
         color-scheme: light;
-        font-family:
-          Inter,
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          'Segoe UI',
-          sans-serif;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         background: #f5f7fb;
         color: #11203b;
       }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-      }
-      a {
-        color: #2459d3;
-        text-decoration: none;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      button {
-        font: inherit;
-      }
-      code,
-      pre {
-        font-family: 'SFMono-Regular', ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      a { color: #2459d3; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      button { font: inherit; }
+      code, pre { font-family: "SFMono-Regular", ui-monospace, SFMono-Regular, Menlo, monospace; }
       .layout {
         display: grid;
         grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
@@ -52,11 +31,8 @@
         max-height: 100vh;
         overflow: auto;
       }
-      .content {
-        padding: 2rem;
-      }
-      .panel,
-      .item {
+      .content { padding: 2rem; }
+      .panel, .item {
         background: #ffffff;
         border: 1px solid #d8dfec;
         border-radius: 0.9rem;
@@ -80,15 +56,12 @@
         border: 1px solid #c7d2e5;
         margin: 1rem 0 1.5rem;
       }
-      .nav-list,
-      .meta-list {
+      .nav-list, .meta-list {
         list-style: none;
         padding: 0;
         margin: 0;
       }
-      .nav-list li + li {
-        margin-top: 0.5rem;
-      }
+      .nav-list li + li { margin-top: 0.5rem; }
       .nav-button {
         width: 100%;
         display: block;
@@ -100,8 +73,7 @@
         padding: 0.55rem 0.7rem;
         text-align: left;
       }
-      .nav-button:hover,
-      .nav-button[aria-current='page'] {
+      .nav-button:hover, .nav-button[aria-current="page"] {
         background: #e8eefb;
         text-decoration: none;
       }
@@ -110,19 +82,9 @@
         color: #5e6d8c;
         margin-top: 0.15rem;
       }
-      .view[hidden] {
-        display: none;
-      }
-      .muted {
-        color: #5e6d8c;
-      }
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        padding: 0;
-        list-style: none;
-      }
+      .view[hidden] { display: none; }
+      .muted { color: #5e6d8c; }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
       .chip {
         border-radius: 999px;
         background: #e8eefb;
@@ -130,18 +92,8 @@
         padding: 0.25rem 0.65rem;
         font-size: 0.85rem;
       }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 0.8rem;
-      }
-      th,
-      td {
-        padding: 0.6rem;
-        border-bottom: 1px solid #e2e7f2;
-        text-align: left;
-        vertical-align: top;
-      }
+      table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; }
+      th, td { padding: 0.6rem; border-bottom: 1px solid #e2e7f2; text-align: left; vertical-align: top; }
       pre {
         overflow: auto;
         border-radius: 0.75rem;
@@ -149,34 +101,13 @@
         color: #e7edf7;
         padding: 1rem;
       }
-      .empty {
-        font-style: italic;
-        color: #6f7f9c;
-      }
-      .mermaid {
-        margin: 1rem 0;
-        overflow: auto;
-      }
-      details > summary {
-        cursor: pointer;
-        color: #5e6d8c;
-        font-size: 0.9rem;
-        margin-top: 0.5rem;
-        user-select: none;
-      }
+      .empty { font-style: italic; color: #6f7f9c; }
+      .mermaid { margin: 1rem 0; overflow: auto; }
+      details > summary { cursor: pointer; color: #5e6d8c; font-size: 0.9rem; margin-top: 0.5rem; user-select: none; }
       @media (max-width: 900px) {
-        .layout {
-          grid-template-columns: 1fr;
-        }
-        .sidebar {
-          position: static;
-          max-height: none;
-          border-right: 0;
-          border-bottom: 1px solid #d8dfec;
-        }
-        .content {
-          padding: 1rem;
-        }
+        .layout { grid-template-columns: 1fr; }
+        .sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid #d8dfec; }
+        .content { padding: 1rem; }
       }
     </style>
   </head>
@@ -185,15 +116,8 @@
       <aside class="sidebar">
         <p class="muted">Generated with Paradox</p>
         <h1>Ankhorage Workers Infrastructure</h1>
-        <p>
-          Implements the Cloudflare Workers and Static Assets hosting adapter for provider-neutral
-          Ankhorage infrastructure.
-        </p>
-        <p>
-          Deploy a built Worker and its static web assets together and reconcile their Cloudflare
-          control-plane resources without owning API dispatch, authentication, database or
-          application behavior.
-        </p>
+        <p>Implements the Cloudflare Workers and Static Assets hosting adapter for provider-neutral Ankhorage infrastructure.</p>
+        <p>Deploy a built Worker and its static web assets together and reconcile their Cloudflare control-plane resources without owning API dispatch, authentication, database or application behavior.</p>
         <input id="search" class="search" type="search" placeholder="Search current view" />
         <nav aria-label="Documentation sections">
           <ul class="nav-list">
@@ -204,1261 +128,735 @@
               </button>
             </li>
             <li>
-              <button class="nav-button" type="button" data-target="src/controlPlane.test.ts">
-                src/controlPlane.test.ts
-                <small>1 function</small>
-              </button>
-            </li>
-            <li>
-              <button
-                class="nav-button"
-                type="button"
-                data-target="src/features/workers/adapters/outbound/cloudflareAssets.ts"
-              >
-                src/features/workers/adapters/outbound/cloudflareAssets.ts
-                <small>4 functions</small>
-              </button>
-            </li>
-            <li>
-              <button
-                class="nav-button"
-                type="button"
-                data-target="src/features/workers/adapters/outbound/cloudflareDomains.ts"
-              >
-                src/features/workers/adapters/outbound/cloudflareDomains.ts
-                <small>5 functions</small>
-              </button>
-            </li>
-            <li>
-              <button
-                class="nav-button"
-                type="button"
-                data-target="src/features/workers/adapters/outbound/cloudflareHttp.ts"
-              >
-                src/features/workers/adapters/outbound/cloudflareHttp.ts
-                <small>8 functions</small>
-              </button>
-            </li>
-            <li>
-              <button
-                class="nav-button"
-                type="button"
-                data-target="src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
-              >
-                src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts
-                <small>3 functions</small>
-              </button>
-            </li>
-            <li>
-              <button
-                class="nav-button"
-                type="button"
-                data-target="src/features/workers/adapters/outbound/createFileArtifactSource.ts"
-              >
-                src/features/workers/adapters/outbound/createFileArtifactSource.ts
-                <small>4 functions</small>
-              </button>
-            </li>
-            <li>
-              <button
-                class="nav-button"
-                type="button"
-                data-target="src/features/workers/bindings.ts"
-              >
-                src/features/workers/bindings.ts
-                <small>2 functions</small>
-              </button>
-            </li>
-            <li>
-              <button
-                class="nav-button"
-                type="button"
-                data-target="src/features/workers/composition/createInfraAdapter.ts"
-              >
-                src/features/workers/composition/createInfraAdapter.ts
-                <small>3 functions</small>
-              </button>
-            </li>
-            <li>
-              <button
-                class="nav-button"
-                type="button"
-                data-target="src/features/workers/destroy.ts"
-              >
-                src/features/workers/destroy.ts
-                <small>1 function</small>
-              </button>
-            </li>
-            <li>
-              <button class="nav-button" type="button" data-target="src/features/workers/ensure.ts">
-                src/features/workers/ensure.ts
-                <small>4 functions</small>
-              </button>
-            </li>
-            <li>
-              <button
-                class="nav-button"
-                type="button"
-                data-target="src/features/workers/generate.ts"
-              >
-                src/features/workers/generate.ts
-                <small>1 function</small>
-              </button>
-            </li>
-            <li>
-              <button class="nav-button" type="button" data-target="src/features/workers/status.ts">
-                src/features/workers/status.ts
-                <small>1 function</small>
-              </button>
-            </li>
-            <li>
-              <button
-                class="nav-button"
-                type="button"
-                data-target="src/features/workers/support.ts"
-              >
-                src/features/workers/support.ts
-                <small>6 functions</small>
-              </button>
-            </li>
-            <li>
-              <button class="nav-button" type="button" data-target="src/testing/fixtures.ts">
-                src/testing/fixtures.ts
-                <small>7 functions</small>
-              </button>
-            </li>
+    <button class="nav-button" type="button" data-target="src/controlPlane.test.ts">
+      src/controlPlane.test.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/adapters/outbound/cloudflareAssets.ts">
+      src/features/workers/adapters/outbound/cloudflareAssets.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/adapters/outbound/cloudflareDomains.ts">
+      src/features/workers/adapters/outbound/cloudflareDomains.ts
+      <small>5 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/adapters/outbound/cloudflareHttp.ts">
+      src/features/workers/adapters/outbound/cloudflareHttp.ts
+      <small>8 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts">
+      src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts
+      <small>3 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/adapters/outbound/createFileArtifactSource.ts">
+      src/features/workers/adapters/outbound/createFileArtifactSource.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/bindings.ts">
+      src/features/workers/bindings.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/composition/createInfraAdapter.ts">
+      src/features/workers/composition/createInfraAdapter.ts
+      <small>3 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/destroy.ts">
+      src/features/workers/destroy.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/ensure.ts">
+      src/features/workers/ensure.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/generate.ts">
+      src/features/workers/generate.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/status.ts">
+      src/features/workers/status.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/workers/support.ts">
+      src/features/workers/support.ts
+      <small>6 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/testing/fixtures.ts">
+      src/testing/fixtures.ts
+      <small>7 functions</small>
+    </button>
+  </li>
           </ul>
         </nav>
       </aside>
       <main class="content">
         <section id="view-home" class="view" data-view="home">
-          <section class="panel">
-            <h2>Package overview</h2>
-            <div class="summary">
-              <div><strong>12</strong><span class="muted">public exports</span></div>
-              <div><strong>0</strong><span class="muted">components</span></div>
-              <div><strong>21</strong><span class="muted">modules</span></div>
-              <div><strong>1</strong><span class="muted">entrypoints</span></div>
-            </div>
-            <h3>Entrypoints</h3>
-            <ul class="meta-list">
-              <li><code>src/index.ts</code></li>
-            </ul>
-          </section>
+          
+    <section class="panel">
+      <h2>Package overview</h2>
+      <div class="summary">
+        <div><strong>12</strong><span class="muted">public exports</span></div>
+        <div><strong>0</strong><span class="muted">components</span></div>
+        <div><strong>21</strong><span class="muted">modules</span></div>
+        <div><strong>1</strong><span class="muted">entrypoints</span></div>
+      </div>
+      <h3>Entrypoints</h3>
+      <ul class="meta-list">
+        <li><code>src/index.ts</code></li>
+      </ul>
+    </section>
 
-          <section class="panel">
-            <h2>Policy findings</h2>
-            <article
-              class="item"
-              data-search="documentation.public-function.description warning Exported function createFetchWorkersControlPlane has no documentation description. src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
-            >
-              <h3>documentation.public-function.description</h3>
-              <p>
-                <strong>warning</strong> — Exported function createFetchWorkersControlPlane has no
-                documentation description.
-              </p>
-              <p class="muted">
-                <code
-                  >src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts:27</code
-                >
-              </p>
-            </article>
-            <article
-              class="item"
-              data-search="documentation.public-function.description warning Exported function createFileArtifactSource has no documentation description. src/features/workers/adapters/outbound/createFileArtifactSource.ts"
-            >
-              <h3>documentation.public-function.description</h3>
-              <p>
-                <strong>warning</strong> — Exported function createFileArtifactSource has no
-                documentation description.
-              </p>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/createFileArtifactSource.ts:9</code>
-              </p>
-            </article>
-            <article
-              class="item"
-              data-search="documentation.public-function.description warning Exported function createInfraAdapter has no documentation description. src/features/workers/composition/createInfraAdapter.ts"
-            >
-              <h3>documentation.public-function.description</h3>
-              <p>
-                <strong>warning</strong> — Exported function createInfraAdapter has no documentation
-                description.
-              </p>
-              <p class="muted">
-                <code>src/features/workers/composition/createInfraAdapter.ts:28</code>
-              </p>
-            </article>
-          </section>
-          <section class="panel">
-            <h2>Modules</h2>
-            <article class="item" data-search="src/constants/infra.ts infraAdapterDescriptor">
-              <h3>src/constants/infra.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-              <p><strong>Exports:</strong> <code>infraAdapterDescriptor</code></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/controlPlane.test.ts src/index.ts src/testing/fixtures.ts"
-            >
-              <h3>src/controlPlane.test.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p>
-                <strong>Dependencies:</strong> <code>src/index.ts</code>,
-                <code>src/testing/fixtures.ts</code>
-              </p>
-              <p><strong>Exports:</strong> <span class="empty">None</span></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/destroy.test.ts src/index.ts src/testing/fixtures.ts"
-            >
-              <h3>src/destroy.test.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p>
-                <strong>Dependencies:</strong> <code>src/index.ts</code>,
-                <code>src/testing/fixtures.ts</code>
-              </p>
-              <p><strong>Exports:</strong> <span class="empty">None</span></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/ensure.test.ts src/index.ts src/testing/fixtures.ts"
-            >
-              <h3>src/ensure.test.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p>
-                <strong>Dependencies:</strong> <code>src/index.ts</code>,
-                <code>src/testing/fixtures.ts</code>
-              </p>
-              <p><strong>Exports:</strong> <span class="empty">None</span></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/adapters/outbound/cloudflareAssets.ts src/features/workers/adapters/outbound/cloudflareHttp.ts src/types/workers.ts uploadAssetsAsync"
-            >
-              <h3>src/features/workers/adapters/outbound/cloudflareAssets.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p>
-                <strong>Dependencies:</strong>
-                <code>src/features/workers/adapters/outbound/cloudflareHttp.ts</code>,
-                <code>src/types/workers.ts</code>
-              </p>
-              <p><strong>Exports:</strong> <code>uploadAssetsAsync</code></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/adapters/outbound/cloudflareDomains.ts src/features/workers/adapters/outbound/cloudflareHttp.ts src/types/workers.ts attachDomainAsync detachDomainAsync domainIdsAsync hasAny listCronsAsync"
-            >
-              <h3>src/features/workers/adapters/outbound/cloudflareDomains.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p>
-                <strong>Dependencies:</strong>
-                <code>src/features/workers/adapters/outbound/cloudflareHttp.ts</code>,
-                <code>src/types/workers.ts</code>
-              </p>
-              <p>
-                <strong>Exports:</strong> <code>attachDomainAsync</code>,
-                <code>detachDomainAsync</code>, <code>domainIdsAsync</code>, <code>hasAny</code>,
-                <code>listCronsAsync</code>
-              </p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/adapters/outbound/cloudflareHttp.ts src/types/workers.ts emptyAsync failure FetchLike invalidResponse isRecord Json resultAsync scriptPath sendAsync"
-            >
-              <h3>src/features/workers/adapters/outbound/cloudflareHttp.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p><strong>Dependencies:</strong> <code>src/types/workers.ts</code></p>
-              <p>
-                <strong>Exports:</strong> <code>emptyAsync</code>, <code>failure</code>,
-                <code>FetchLike</code>, <code>invalidResponse</code>, <code>isRecord</code>,
-                <code>Json</code>, <code>resultAsync</code>, <code>scriptPath</code>,
-                <code>sendAsync</code>
-              </p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts src/features/workers/adapters/outbound/cloudflareAssets.ts src/features/workers/adapters/outbound/cloudflareDomains.ts src/features/workers/adapters/outbound/cloudflareHttp.ts src/types/workers.ts createFetchWorkersControlPlane"
-            >
-              <h3>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p>
-                <strong>Dependencies:</strong>
-                <code>src/features/workers/adapters/outbound/cloudflareAssets.ts</code>,
-                <code>src/features/workers/adapters/outbound/cloudflareDomains.ts</code>,
-                <code>src/features/workers/adapters/outbound/cloudflareHttp.ts</code>,
-                <code>src/types/workers.ts</code>
-              </p>
-              <p><strong>Exports:</strong> <code>createFetchWorkersControlPlane</code></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/adapters/outbound/createFileArtifactSource.ts src/types/workers.ts createFileArtifactSource"
-            >
-              <h3>src/features/workers/adapters/outbound/createFileArtifactSource.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p><strong>Dependencies:</strong> <code>src/types/workers.ts</code></p>
-              <p><strong>Exports:</strong> <code>createFileArtifactSource</code></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/bindings.ts src/features/workers/support.ts src/types/workers.ts bindingsAsync secretBindingsAsync"
-            >
-              <h3>src/features/workers/bindings.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p>
-                <strong>Dependencies:</strong> <code>src/features/workers/support.ts</code>,
-                <code>src/types/workers.ts</code>
-              </p>
-              <p>
-                <strong>Exports:</strong> <code>bindingsAsync</code>,
-                <code>secretBindingsAsync</code>
-              </p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/composition/createInfraAdapter.ts src/constants/infra.ts src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts src/features/workers/adapters/outbound/createFileArtifactSource.ts src/features/workers/bindings.ts src/features/workers/destroy.ts src/features/workers/ensure.ts src/features/workers/generate.ts src/features/workers/status.ts src/features/workers/support.ts src/types/workers.ts createInfraAdapter"
-            >
-              <h3>src/features/workers/composition/createInfraAdapter.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p>
-                <strong>Dependencies:</strong> <code>src/constants/infra.ts</code>,
-                <code>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts</code
-                >, <code>src/features/workers/adapters/outbound/createFileArtifactSource.ts</code>,
-                <code>src/features/workers/bindings.ts</code>,
-                <code>src/features/workers/destroy.ts</code>,
-                <code>src/features/workers/ensure.ts</code>,
-                <code>src/features/workers/generate.ts</code>,
-                <code>src/features/workers/status.ts</code>,
-                <code>src/features/workers/support.ts</code>, <code>src/types/workers.ts</code>
-              </p>
-              <p><strong>Exports:</strong> <code>createInfraAdapter</code></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/destroy.ts src/features/workers/support.ts destroyAsync"
-            >
-              <h3>src/features/workers/destroy.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p><strong>Dependencies:</strong> <code>src/features/workers/support.ts</code></p>
-              <p><strong>Exports:</strong> <code>destroyAsync</code></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/ensure.ts src/features/workers/bindings.ts src/features/workers/support.ts src/types/workers.ts ensureAsync"
-            >
-              <h3>src/features/workers/ensure.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p>
-                <strong>Dependencies:</strong> <code>src/features/workers/bindings.ts</code>,
-                <code>src/features/workers/support.ts</code>, <code>src/types/workers.ts</code>
-              </p>
-              <p><strong>Exports:</strong> <code>ensureAsync</code></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/generate.ts src/features/workers/support.ts generate"
-            >
-              <h3>src/features/workers/generate.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p><strong>Dependencies:</strong> <code>src/features/workers/support.ts</code></p>
-              <p><strong>Exports:</strong> <code>generate</code></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/status.ts src/features/workers/support.ts statusAsync"
-            >
-              <h3>src/features/workers/status.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p><strong>Dependencies:</strong> <code>src/features/workers/support.ts</code></p>
-              <p><strong>Exports:</strong> <code>statusAsync</code></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/features/workers/support.ts src/types/workers.ts Desired failure identity Ports requestAsync ResourceId resourceIds scriptName wasOwned"
-            >
-              <h3>src/features/workers/support.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p><strong>Dependencies:</strong> <code>src/types/workers.ts</code></p>
-              <p>
-                <strong>Exports:</strong> <code>Desired</code>, <code>failure</code>,
-                <code>identity</code>, <code>Ports</code>, <code>requestAsync</code>,
-                <code>ResourceId</code>, <code>resourceIds</code>, <code>scriptName</code>,
-                <code>wasOwned</code>
-              </p>
-            </article>
-            <article
-              class="item"
-              data-search="src/index.ts createFetchWorkersControlPlane createFileArtifactSource createInfraAdapter infraAdapterDescriptor WorkersAdapterOptions WorkersArtifact WorkersArtifactSource WorkersAsset WorkersBinding WorkersControlPlane WorkersControlPlaneRequest WorkersDeployRequest"
-            >
-              <h3>src/index.ts</h3>
-              <p class="muted">Configured entrypoint</p>
-              <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-              <p>
-                <strong>Exports:</strong> <code>createFetchWorkersControlPlane</code>,
-                <code>createFileArtifactSource</code>, <code>createInfraAdapter</code>,
-                <code>infraAdapterDescriptor</code>, <code>WorkersAdapterOptions</code>,
-                <code>WorkersArtifact</code>, <code>WorkersArtifactSource</code>,
-                <code>WorkersAsset</code>, <code>WorkersBinding</code>,
-                <code>WorkersControlPlane</code>, <code>WorkersControlPlaneRequest</code>,
-                <code>WorkersDeployRequest</code>
-              </p>
-            </article>
-            <article
-              class="item"
-              data-search="src/lifecycle.test.ts src/index.ts src/testing/fixtures.ts"
-            >
-              <h3>src/lifecycle.test.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p>
-                <strong>Dependencies:</strong> <code>src/index.ts</code>,
-                <code>src/testing/fixtures.ts</code>
-              </p>
-              <p><strong>Exports:</strong> <span class="empty">None</span></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/outputs.test.ts src/index.ts src/testing/fixtures.ts"
-            >
-              <h3>src/outputs.test.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p>
-                <strong>Dependencies:</strong> <code>src/index.ts</code>,
-                <code>src/testing/fixtures.ts</code>
-              </p>
-              <p><strong>Exports:</strong> <span class="empty">None</span></p>
-            </article>
-            <article
-              class="item"
-              data-search="src/testing/fixtures.ts src/types/workers.ts artifactSource bytes context desired fakeControlPlane ledger ok owned"
-            >
-              <h3>src/testing/fixtures.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p><strong>Dependencies:</strong> <code>src/types/workers.ts</code></p>
-              <p>
-                <strong>Exports:</strong> <code>artifactSource</code>, <code>bytes</code>,
-                <code>context</code>, <code>desired</code>, <code>fakeControlPlane</code>,
-                <code>ledger</code>, <code>ok</code>, <code>owned</code>
-              </p>
-            </article>
-            <article
-              class="item"
-              data-search="src/types/workers.ts WorkersAdapterOptions WorkersArtifact WorkersArtifactSource WorkersAsset WorkersBinding WorkersControlPlane WorkersControlPlaneRequest WorkersDeployRequest"
-            >
-              <h3>src/types/workers.ts</h3>
-              <p class="muted">Referenced module</p>
-              <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-              <p>
-                <strong>Exports:</strong> <code>WorkersAdapterOptions</code>,
-                <code>WorkersArtifact</code>, <code>WorkersArtifactSource</code>,
-                <code>WorkersAsset</code>, <code>WorkersBinding</code>,
-                <code>WorkersControlPlane</code>, <code>WorkersControlPlaneRequest</code>,
-                <code>WorkersDeployRequest</code>
-              </p>
-            </article>
-          </section>
-          <section class="panel">
-            <h2>Public API</h2>
-
+    
+    <section class="panel">
+    <h2>Policy findings</h2>
+    <article class="item" data-search="documentation.public-function.description warning Exported function createFetchWorkersControlPlane has no documentation description. src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function createFetchWorkersControlPlane has no documentation description.</p>
+          <p class="muted"><code>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts:27</code></p>
+        </article><article class="item" data-search="documentation.public-function.description warning Exported function createFileArtifactSource has no documentation description. src/features/workers/adapters/outbound/createFileArtifactSource.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function createFileArtifactSource has no documentation description.</p>
+          <p class="muted"><code>src/features/workers/adapters/outbound/createFileArtifactSource.ts:9</code></p>
+        </article><article class="item" data-search="documentation.public-function.description warning Exported function createInfraAdapter has no documentation description. src/features/workers/composition/createInfraAdapter.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function createInfraAdapter has no documentation description.</p>
+          <p class="muted"><code>src/features/workers/composition/createInfraAdapter.ts:28</code></p>
+        </article>
+  </section>
+    <section class="panel">
+      <h2>Modules</h2>
+      <article class="item" data-search="src/constants/infra.ts infraAdapterDescriptor">
+    <h3>src/constants/infra.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>infraAdapterDescriptor</code></p>
+  </article><article class="item" data-search="src/controlPlane.test.ts src/index.ts src/testing/fixtures.ts">
+    <h3>src/controlPlane.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/index.ts</code>, <code>src/testing/fixtures.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/destroy.test.ts src/index.ts src/testing/fixtures.ts">
+    <h3>src/destroy.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/index.ts</code>, <code>src/testing/fixtures.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/ensure.test.ts src/index.ts src/testing/fixtures.ts">
+    <h3>src/ensure.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/index.ts</code>, <code>src/testing/fixtures.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/workers/adapters/outbound/cloudflareAssets.ts src/features/workers/adapters/outbound/cloudflareHttp.ts src/types/workers.ts uploadAssetsAsync">
+    <h3>src/features/workers/adapters/outbound/cloudflareAssets.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/workers/adapters/outbound/cloudflareHttp.ts</code>, <code>src/types/workers.ts</code></p>
+    <p><strong>Exports:</strong> <code>uploadAssetsAsync</code></p>
+  </article><article class="item" data-search="src/features/workers/adapters/outbound/cloudflareDomains.ts src/features/workers/adapters/outbound/cloudflareHttp.ts src/types/workers.ts attachDomainAsync detachDomainAsync domainIdsAsync hasAny listCronsAsync">
+    <h3>src/features/workers/adapters/outbound/cloudflareDomains.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/workers/adapters/outbound/cloudflareHttp.ts</code>, <code>src/types/workers.ts</code></p>
+    <p><strong>Exports:</strong> <code>attachDomainAsync</code>, <code>detachDomainAsync</code>, <code>domainIdsAsync</code>, <code>hasAny</code>, <code>listCronsAsync</code></p>
+  </article><article class="item" data-search="src/features/workers/adapters/outbound/cloudflareHttp.ts src/types/workers.ts emptyAsync failure FetchLike invalidResponse isRecord Json resultAsync scriptPath sendAsync">
+    <h3>src/features/workers/adapters/outbound/cloudflareHttp.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/workers.ts</code></p>
+    <p><strong>Exports:</strong> <code>emptyAsync</code>, <code>failure</code>, <code>FetchLike</code>, <code>invalidResponse</code>, <code>isRecord</code>, <code>Json</code>, <code>resultAsync</code>, <code>scriptPath</code>, <code>sendAsync</code></p>
+  </article><article class="item" data-search="src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts src/features/workers/adapters/outbound/cloudflareAssets.ts src/features/workers/adapters/outbound/cloudflareDomains.ts src/features/workers/adapters/outbound/cloudflareHttp.ts src/types/workers.ts createFetchWorkersControlPlane">
+    <h3>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/workers/adapters/outbound/cloudflareAssets.ts</code>, <code>src/features/workers/adapters/outbound/cloudflareDomains.ts</code>, <code>src/features/workers/adapters/outbound/cloudflareHttp.ts</code>, <code>src/types/workers.ts</code></p>
+    <p><strong>Exports:</strong> <code>createFetchWorkersControlPlane</code></p>
+  </article><article class="item" data-search="src/features/workers/adapters/outbound/createFileArtifactSource.ts src/types/workers.ts createFileArtifactSource">
+    <h3>src/features/workers/adapters/outbound/createFileArtifactSource.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/workers.ts</code></p>
+    <p><strong>Exports:</strong> <code>createFileArtifactSource</code></p>
+  </article><article class="item" data-search="src/features/workers/bindings.ts src/features/workers/support.ts src/types/workers.ts bindingsAsync secretBindingsAsync">
+    <h3>src/features/workers/bindings.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/workers/support.ts</code>, <code>src/types/workers.ts</code></p>
+    <p><strong>Exports:</strong> <code>bindingsAsync</code>, <code>secretBindingsAsync</code></p>
+  </article><article class="item" data-search="src/features/workers/composition/createInfraAdapter.ts src/constants/infra.ts src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts src/features/workers/adapters/outbound/createFileArtifactSource.ts src/features/workers/bindings.ts src/features/workers/destroy.ts src/features/workers/ensure.ts src/features/workers/generate.ts src/features/workers/status.ts src/features/workers/support.ts src/types/workers.ts createInfraAdapter">
+    <h3>src/features/workers/composition/createInfraAdapter.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/constants/infra.ts</code>, <code>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts</code>, <code>src/features/workers/adapters/outbound/createFileArtifactSource.ts</code>, <code>src/features/workers/bindings.ts</code>, <code>src/features/workers/destroy.ts</code>, <code>src/features/workers/ensure.ts</code>, <code>src/features/workers/generate.ts</code>, <code>src/features/workers/status.ts</code>, <code>src/features/workers/support.ts</code>, <code>src/types/workers.ts</code></p>
+    <p><strong>Exports:</strong> <code>createInfraAdapter</code></p>
+  </article><article class="item" data-search="src/features/workers/destroy.ts src/features/workers/support.ts destroyAsync">
+    <h3>src/features/workers/destroy.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/workers/support.ts</code></p>
+    <p><strong>Exports:</strong> <code>destroyAsync</code></p>
+  </article><article class="item" data-search="src/features/workers/ensure.ts src/features/workers/bindings.ts src/features/workers/support.ts src/types/workers.ts ensureAsync">
+    <h3>src/features/workers/ensure.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/workers/bindings.ts</code>, <code>src/features/workers/support.ts</code>, <code>src/types/workers.ts</code></p>
+    <p><strong>Exports:</strong> <code>ensureAsync</code></p>
+  </article><article class="item" data-search="src/features/workers/generate.ts src/features/workers/support.ts generate">
+    <h3>src/features/workers/generate.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/workers/support.ts</code></p>
+    <p><strong>Exports:</strong> <code>generate</code></p>
+  </article><article class="item" data-search="src/features/workers/status.ts src/features/workers/support.ts statusAsync">
+    <h3>src/features/workers/status.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/workers/support.ts</code></p>
+    <p><strong>Exports:</strong> <code>statusAsync</code></p>
+  </article><article class="item" data-search="src/features/workers/support.ts src/types/workers.ts Desired failure identity Ports requestAsync ResourceId resourceIds scriptName wasOwned">
+    <h3>src/features/workers/support.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/workers.ts</code></p>
+    <p><strong>Exports:</strong> <code>Desired</code>, <code>failure</code>, <code>identity</code>, <code>Ports</code>, <code>requestAsync</code>, <code>ResourceId</code>, <code>resourceIds</code>, <code>scriptName</code>, <code>wasOwned</code></p>
+  </article><article class="item" data-search="src/index.ts createFetchWorkersControlPlane createFileArtifactSource createInfraAdapter infraAdapterDescriptor WorkersAdapterOptions WorkersArtifact WorkersArtifactSource WorkersAsset WorkersBinding WorkersControlPlane WorkersControlPlaneRequest WorkersDeployRequest">
+    <h3>src/index.ts</h3>
+    <p class="muted">Configured entrypoint</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>createFetchWorkersControlPlane</code>, <code>createFileArtifactSource</code>, <code>createInfraAdapter</code>, <code>infraAdapterDescriptor</code>, <code>WorkersAdapterOptions</code>, <code>WorkersArtifact</code>, <code>WorkersArtifactSource</code>, <code>WorkersAsset</code>, <code>WorkersBinding</code>, <code>WorkersControlPlane</code>, <code>WorkersControlPlaneRequest</code>, <code>WorkersDeployRequest</code></p>
+  </article><article class="item" data-search="src/lifecycle.test.ts src/index.ts src/testing/fixtures.ts">
+    <h3>src/lifecycle.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/index.ts</code>, <code>src/testing/fixtures.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/outputs.test.ts src/index.ts src/testing/fixtures.ts">
+    <h3>src/outputs.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/index.ts</code>, <code>src/testing/fixtures.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/testing/fixtures.ts src/types/workers.ts artifactSource bytes context desired fakeControlPlane ledger ok owned">
+    <h3>src/testing/fixtures.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/workers.ts</code></p>
+    <p><strong>Exports:</strong> <code>artifactSource</code>, <code>bytes</code>, <code>context</code>, <code>desired</code>, <code>fakeControlPlane</code>, <code>ledger</code>, <code>ok</code>, <code>owned</code></p>
+  </article><article class="item" data-search="src/types/workers.ts WorkersAdapterOptions WorkersArtifact WorkersArtifactSource WorkersAsset WorkersBinding WorkersControlPlane WorkersControlPlaneRequest WorkersDeployRequest">
+    <h3>src/types/workers.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>WorkersAdapterOptions</code>, <code>WorkersArtifact</code>, <code>WorkersArtifactSource</code>, <code>WorkersAsset</code>, <code>WorkersBinding</code>, <code>WorkersControlPlane</code>, <code>WorkersControlPlaneRequest</code>, <code>WorkersDeployRequest</code></p>
+  </article>
+    </section>
+    <section class="panel">
+      <h2>Public API</h2>
+      
             <section>
               <h3>src/constants/infra.ts</h3>
-              <article
-                class="item"
-                id="symbol-infraadapterdescriptor"
-                data-search="infraAdapterDescriptor  value src/constants/infra.ts "
-              >
-                <h4>infraAdapterDescriptor</h4>
-
-                <p class="muted">value • <code>src/constants/infra.ts:4:14</code></p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
-              </article>
+              <article class="item" id="symbol-infraadapterdescriptor" data-search="infraAdapterDescriptor  value src/constants/infra.ts ">
+    <h4>infraAdapterDescriptor</h4>
+    
+    <p class="muted">value • <code>src/constants/infra.ts:4:14</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article>
             </section>
             <section>
               <h3>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts</h3>
-              <article
-                class="item"
-                id="symbol-createfetchworkerscontrolplane"
-                data-search="createFetchWorkersControlPlane  function src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts  WorkersControlPlane (fetcher?: FetchLike) =&gt; WorkersControlPlane"
-              >
-                <h4>createFetchWorkersControlPlane</h4>
-
-                <p class="muted">
-                  function •
-                  <code
-                    >src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts:27:1</code
-                  >
-                </p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div>
-                  <strong>Related symbols:</strong>
-                  <ul class="chips">
-                    <li class="chip">WorkersControlPlane</li>
-                  </ul>
-                </div>
-                <div>
-                  <h5>Signature</h5>
-                  <pre>(fetcher?: FetchLike) =&gt; WorkersControlPlane</pre>
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Parameter</th>
-                        <th>Type</th>
-                        <th>Required</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
+              <article class="item" id="symbol-createfetchworkerscontrolplane" data-search="createFetchWorkersControlPlane  function src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts  WorkersControlPlane (fetcher?: FetchLike) =&gt; WorkersControlPlane">
+    <h4>createFetchWorkersControlPlane</h4>
+    
+    <p class="muted">function • <code>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts:27:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">WorkersControlPlane</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(fetcher?: FetchLike) =&gt; WorkersControlPlane</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
                         <td><code>fetcher</code></td>
                         <td><code>FetchLike</code></td>
                         <td>no</td>
                         <td></td>
                       </tr>
-                    </tbody>
-                  </table>
-                  <p><strong>Returns:</strong> <code>WorkersControlPlane</code></p>
-                </div>
-              </article>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>WorkersControlPlane</code></p>
+      </div>
+    
+  </article>
             </section>
             <section>
               <h3>src/features/workers/adapters/outbound/createFileArtifactSource.ts</h3>
-              <article
-                class="item"
-                id="symbol-createfileartifactsource"
-                data-search="createFileArtifactSource  function src/features/workers/adapters/outbound/createFileArtifactSource.ts  WorkersArtifactSource (projectRoot: string) =&gt; WorkersArtifactSource"
-              >
-                <h4>createFileArtifactSource</h4>
-
-                <p class="muted">
-                  function •
-                  <code
-                    >src/features/workers/adapters/outbound/createFileArtifactSource.ts:9:1</code
-                  >
-                </p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div>
-                  <strong>Related symbols:</strong>
-                  <ul class="chips">
-                    <li class="chip">WorkersArtifactSource</li>
-                  </ul>
-                </div>
-                <div>
-                  <h5>Signature</h5>
-                  <pre>(projectRoot: string) =&gt; WorkersArtifactSource</pre>
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Parameter</th>
-                        <th>Type</th>
-                        <th>Required</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
+              <article class="item" id="symbol-createfileartifactsource" data-search="createFileArtifactSource  function src/features/workers/adapters/outbound/createFileArtifactSource.ts  WorkersArtifactSource (projectRoot: string) =&gt; WorkersArtifactSource">
+    <h4>createFileArtifactSource</h4>
+    
+    <p class="muted">function • <code>src/features/workers/adapters/outbound/createFileArtifactSource.ts:9:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">WorkersArtifactSource</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(projectRoot: string) =&gt; WorkersArtifactSource</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
                         <td><code>projectRoot</code></td>
                         <td><code>string</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
-                    </tbody>
-                  </table>
-                  <p><strong>Returns:</strong> <code>WorkersArtifactSource</code></p>
-                </div>
-              </article>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>WorkersArtifactSource</code></p>
+      </div>
+    
+  </article>
             </section>
             <section>
               <h3>src/features/workers/composition/createInfraAdapter.ts</h3>
-              <article
-                class="item"
-                id="symbol-createinfraadapter"
-                data-search='createInfraAdapter  function src/features/workers/composition/createInfraAdapter.ts  WorkersAdapterOptions (options?: WorkersAdapterOptions) =&gt; InfraServerlessAdapter&lt;"workers"&gt;'
-              >
-                <h4>createInfraAdapter</h4>
-
-                <p class="muted">
-                  function •
-                  <code>src/features/workers/composition/createInfraAdapter.ts:28:1</code>
-                </p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div>
-                  <strong>Related symbols:</strong>
-                  <ul class="chips">
-                    <li class="chip">WorkersAdapterOptions</li>
-                  </ul>
-                </div>
-                <div>
-                  <h5>Signature</h5>
-                  <pre>
-(options?: WorkersAdapterOptions) =&gt; InfraServerlessAdapter&lt;&quot;workers&quot;&gt;</pre>
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Parameter</th>
-                        <th>Type</th>
-                        <th>Required</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
+              <article class="item" id="symbol-createinfraadapter" data-search="createInfraAdapter  function src/features/workers/composition/createInfraAdapter.ts  WorkersAdapterOptions (options?: WorkersAdapterOptions) =&gt; InfraServerlessAdapter&lt;&quot;workers&quot;&gt;">
+    <h4>createInfraAdapter</h4>
+    
+    <p class="muted">function • <code>src/features/workers/composition/createInfraAdapter.ts:28:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">WorkersAdapterOptions</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(options?: WorkersAdapterOptions) =&gt; InfraServerlessAdapter&lt;&quot;workers&quot;&gt;</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
                         <td><code>options</code></td>
                         <td><code>WorkersAdapterOptions</code></td>
                         <td>no</td>
                         <td></td>
                       </tr>
-                    </tbody>
-                  </table>
-                  <p>
-                    <strong>Returns:</strong>
-                    <code>InfraServerlessAdapter&lt;&quot;workers&quot;&gt;</code>
-                  </p>
-                </div>
-              </article>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>InfraServerlessAdapter&lt;&quot;workers&quot;&gt;</code></p>
+      </div>
+    
+  </article>
             </section>
             <section>
               <h3>src/types/workers.ts</h3>
-              <article
-                class="item"
-                id="symbol-workersadapteroptions"
-                data-search="WorkersAdapterOptions  type src/types/workers.ts  WorkersArtifactSource WorkersControlPlane"
-              >
-                <h4>WorkersAdapterOptions</h4>
-
-                <p class="muted">type • <code>src/types/workers.ts:76:1</code></p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div>
-                  <strong>Related symbols:</strong>
-                  <ul class="chips">
-                    <li class="chip">WorkersArtifactSource</li>
-                    <li class="chip">WorkersControlPlane</li>
-                  </ul>
-                </div>
-
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Member</th>
-                      <th>Kind</th>
-                      <th>Type</th>
-                      <th>Required</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><code>artifactSource</code></td>
-                      <td>property</td>
-                      <td><code>WorkersArtifactSource | undefined</code></td>
-                      <td>no</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>controlPlane</code></td>
-                      <td>property</td>
-                      <td><code>WorkersControlPlane | undefined</code></td>
-                      <td>no</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>projectRoot</code></td>
-                      <td>property</td>
-                      <td><code>string | undefined</code></td>
-                      <td>no</td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </article>
-              <article
-                class="item"
-                id="symbol-workersartifact"
-                data-search="WorkersArtifact  type src/types/workers.ts  WorkersAsset"
-              >
-                <h4>WorkersArtifact</h4>
-
-                <p class="muted">type • <code>src/types/workers.ts:17:1</code></p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div>
-                  <strong>Related symbols:</strong>
-                  <ul class="chips">
-                    <li class="chip">WorkersAsset</li>
-                  </ul>
-                </div>
-
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Member</th>
-                      <th>Kind</th>
-                      <th>Type</th>
-                      <th>Required</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><code>assets</code></td>
-                      <td>property</td>
-                      <td><code>readonly WorkersAsset[]</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>entry</code></td>
-                      <td>property</td>
-                      <td><code>Uint8Array&lt;ArrayBufferLike&gt;</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>entryName</code></td>
-                      <td>property</td>
-                      <td><code>string</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </article>
-              <article
-                class="item"
-                id="symbol-workersartifactsource"
-                data-search="WorkersArtifactSource  type src/types/workers.ts  WorkersArtifact"
-              >
-                <h4>WorkersArtifactSource</h4>
-
-                <p class="muted">type • <code>src/types/workers.ts:69:1</code></p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div>
-                  <strong>Related symbols:</strong>
-                  <ul class="chips">
-                    <li class="chip">WorkersArtifact</li>
-                  </ul>
-                </div>
-
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Member</th>
-                      <th>Kind</th>
-                      <th>Type</th>
-                      <th>Required</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><code>readAsync</code></td>
-                      <td>method</td>
-                      <td>
-                        <code
-                          >(location: { readonly entry: string; readonly assetsDirectory: string; })
-                          =&gt; Promise&lt;InfraResult&lt;WorkersArtifact&gt;&gt;</code
-                        >
-                      </td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </article>
-              <article
-                class="item"
-                id="symbol-workersasset"
-                data-search="WorkersAsset  type src/types/workers.ts "
-              >
-                <h4>WorkersAsset</h4>
-
-                <p class="muted">type • <code>src/types/workers.ts:11:1</code></p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
-
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Member</th>
-                      <th>Kind</th>
-                      <th>Type</th>
-                      <th>Required</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><code>content</code></td>
-                      <td>property</td>
-                      <td><code>Uint8Array&lt;ArrayBufferLike&gt;</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>path</code></td>
-                      <td>property</td>
-                      <td><code>string</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </article>
-              <article
-                class="item"
-                id="symbol-workersbinding"
-                data-search="WorkersBinding  type src/types/workers.ts "
-              >
-                <h4>WorkersBinding</h4>
-
-                <p class="muted">type • <code>src/types/workers.ts:24:1</code></p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
-
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Member</th>
-                      <th>Kind</th>
-                      <th>Type</th>
-                      <th>Required</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><code>name</code></td>
-                      <td>property</td>
-                      <td><code>string</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>text</code></td>
-                      <td>property</td>
-                      <td><code>string</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>type</code></td>
-                      <td>property</td>
-                      <td><code>&quot;plain_text&quot; | &quot;secret_text&quot;</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </article>
-              <article
-                class="item"
-                id="symbol-workerscontrolplane"
-                data-search="WorkersControlPlane  type src/types/workers.ts  WorkersControlPlaneRequest WorkersDeployRequest"
-              >
-                <h4>WorkersControlPlane</h4>
-
-                <p class="muted">type • <code>src/types/workers.ts:40:1</code></p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div>
-                  <strong>Related symbols:</strong>
-                  <ul class="chips">
-                    <li class="chip">WorkersControlPlaneRequest</li>
-                    <li class="chip">WorkersDeployRequest</li>
-                  </ul>
-                </div>
-
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Member</th>
-                      <th>Kind</th>
-                      <th>Type</th>
-                      <th>Required</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><code>attachDomainAsync</code></td>
-                      <td>method</td>
-                      <td>
-                        <code
-                          >(request: WorkersControlPlaneRequest &amp; { readonly name: string;
-                          readonly hostname: string; }) =&gt;
-                          Promise&lt;InfraResult&lt;null&gt;&gt;</code
-                        >
-                      </td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>deleteScriptAsync</code></td>
-                      <td>method</td>
-                      <td>
-                        <code
-                          >(request: WorkersControlPlaneRequest &amp; { readonly name: string; })
-                          =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code
-                        >
-                      </td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>deployAsync</code></td>
-                      <td>method</td>
-                      <td>
-                        <code
-                          >(request: WorkersDeployRequest) =&gt;
-                          Promise&lt;InfraResult&lt;null&gt;&gt;</code
-                        >
-                      </td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>detachDomainAsync</code></td>
-                      <td>method</td>
-                      <td>
-                        <code
-                          >(request: WorkersControlPlaneRequest &amp; { readonly name: string;
-                          readonly hostname: string; }) =&gt;
-                          Promise&lt;InfraResult&lt;null&gt;&gt;</code
-                        >
-                      </td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>domainAttachedAsync</code></td>
-                      <td>method</td>
-                      <td>
-                        <code
-                          >(request: WorkersControlPlaneRequest &amp; { readonly name: string;
-                          readonly hostname: string; }) =&gt;
-                          Promise&lt;InfraResult&lt;boolean&gt;&gt;</code
-                        >
-                      </td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>listCronsAsync</code></td>
-                      <td>method</td>
-                      <td>
-                        <code
-                          >(request: WorkersControlPlaneRequest &amp; { readonly name: string; })
-                          =&gt; Promise&lt;InfraResult&lt;readonly string[]&gt;&gt;</code
-                        >
-                      </td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>scriptExistsAsync</code></td>
-                      <td>method</td>
-                      <td>
-                        <code
-                          >(request: WorkersControlPlaneRequest &amp; { readonly name: string; })
-                          =&gt; Promise&lt;InfraResult&lt;boolean&gt;&gt;</code
-                        >
-                      </td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>setCronsAsync</code></td>
-                      <td>method</td>
-                      <td>
-                        <code
-                          >(request: WorkersControlPlaneRequest &amp; { readonly name: string;
-                          readonly crons: readonly string[]; }) =&gt;
-                          Promise&lt;InfraResult&lt;null&gt;&gt;</code
-                        >
-                      </td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </article>
-              <article
-                class="item"
-                id="symbol-workerscontrolplanerequest"
-                data-search="WorkersControlPlaneRequest  type src/types/workers.ts "
-              >
-                <h4>WorkersControlPlaneRequest</h4>
-
-                <p class="muted">type • <code>src/types/workers.ts:4:1</code></p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
-
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Member</th>
-                      <th>Kind</th>
-                      <th>Type</th>
-                      <th>Required</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><code>accountId</code></td>
-                      <td>property</td>
-                      <td><code>string</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>signal</code></td>
-                      <td>property</td>
-                      <td><code>AbortSignal | undefined</code></td>
-                      <td>no</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>token</code></td>
-                      <td>property</td>
-                      <td><code>string</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </article>
-              <article
-                class="item"
-                id="symbol-workersdeployrequest"
-                data-search="WorkersDeployRequest  type src/types/workers.ts  WorkersArtifact WorkersBinding"
-              >
-                <h4>WorkersDeployRequest</h4>
-
-                <p class="muted">type • <code>src/types/workers.ts:31:1</code></p>
-
-                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div>
-                  <strong>Related symbols:</strong>
-                  <ul class="chips">
-                    <li class="chip">WorkersArtifact</li>
-                    <li class="chip">WorkersBinding</li>
-                  </ul>
-                </div>
-
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Member</th>
-                      <th>Kind</th>
-                      <th>Type</th>
-                      <th>Required</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><code>accountId</code></td>
-                      <td>property</td>
-                      <td><code>string</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>apiRoutes</code></td>
-                      <td>property</td>
-                      <td><code>readonly string[]</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>artifact</code></td>
-                      <td>property</td>
-                      <td><code>WorkersArtifact</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>bindings</code></td>
-                      <td>property</td>
-                      <td><code>readonly WorkersBinding[]</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>compatibilityDate</code></td>
-                      <td>property</td>
-                      <td><code>string</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>name</code></td>
-                      <td>property</td>
-                      <td><code>string</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>signal</code></td>
-                      <td>property</td>
-                      <td><code>AbortSignal | undefined</code></td>
-                      <td>no</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td><code>token</code></td>
-                      <td>property</td>
-                      <td><code>string</code></td>
-                      <td>yes</td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </article>
+              <article class="item" id="symbol-workersadapteroptions" data-search="WorkersAdapterOptions  type src/types/workers.ts  WorkersArtifactSource WorkersControlPlane">
+    <h4>WorkersAdapterOptions</h4>
+    
+    <p class="muted">type • <code>src/types/workers.ts:76:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">WorkersArtifactSource</li><li class="chip">WorkersControlPlane</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>artifactSource</code></td>
+            <td>property</td>
+            <td><code>WorkersArtifactSource | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>controlPlane</code></td>
+            <td>property</td>
+            <td><code>WorkersControlPlane | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>projectRoot</code></td>
+            <td>property</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-workersartifact" data-search="WorkersArtifact  type src/types/workers.ts  WorkersAsset">
+    <h4>WorkersArtifact</h4>
+    
+    <p class="muted">type • <code>src/types/workers.ts:17:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">WorkersAsset</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>assets</code></td>
+            <td>property</td>
+            <td><code>readonly WorkersAsset[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>entry</code></td>
+            <td>property</td>
+            <td><code>Uint8Array&lt;ArrayBufferLike&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>entryName</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-workersartifactsource" data-search="WorkersArtifactSource  type src/types/workers.ts  WorkersArtifact">
+    <h4>WorkersArtifactSource</h4>
+    
+    <p class="muted">type • <code>src/types/workers.ts:69:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">WorkersArtifact</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>readAsync</code></td>
+            <td>method</td>
+            <td><code>(location: { readonly entry: string; readonly assetsDirectory: string; }) =&gt; Promise&lt;InfraResult&lt;WorkersArtifact&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-workersasset" data-search="WorkersAsset  type src/types/workers.ts ">
+    <h4>WorkersAsset</h4>
+    
+    <p class="muted">type • <code>src/types/workers.ts:11:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>content</code></td>
+            <td>property</td>
+            <td><code>Uint8Array&lt;ArrayBufferLike&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>path</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-workersbinding" data-search="WorkersBinding  type src/types/workers.ts ">
+    <h4>WorkersBinding</h4>
+    
+    <p class="muted">type • <code>src/types/workers.ts:24:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>name</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>text</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>type</code></td>
+            <td>property</td>
+            <td><code>&quot;plain_text&quot; | &quot;secret_text&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-workerscontrolplane" data-search="WorkersControlPlane  type src/types/workers.ts  WorkersControlPlaneRequest WorkersDeployRequest">
+    <h4>WorkersControlPlane</h4>
+    
+    <p class="muted">type • <code>src/types/workers.ts:40:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">WorkersControlPlaneRequest</li><li class="chip">WorkersDeployRequest</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>attachDomainAsync</code></td>
+            <td>method</td>
+            <td><code>(request: WorkersControlPlaneRequest &amp; { readonly name: string; readonly hostname: string; }) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>deleteScriptAsync</code></td>
+            <td>method</td>
+            <td><code>(request: WorkersControlPlaneRequest &amp; { readonly name: string; }) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>deployAsync</code></td>
+            <td>method</td>
+            <td><code>(request: WorkersDeployRequest) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>detachDomainAsync</code></td>
+            <td>method</td>
+            <td><code>(request: WorkersControlPlaneRequest &amp; { readonly name: string; readonly hostname: string; }) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>domainAttachedAsync</code></td>
+            <td>method</td>
+            <td><code>(request: WorkersControlPlaneRequest &amp; { readonly name: string; readonly hostname: string; }) =&gt; Promise&lt;InfraResult&lt;boolean&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>listCronsAsync</code></td>
+            <td>method</td>
+            <td><code>(request: WorkersControlPlaneRequest &amp; { readonly name: string; }) =&gt; Promise&lt;InfraResult&lt;readonly string[]&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>scriptExistsAsync</code></td>
+            <td>method</td>
+            <td><code>(request: WorkersControlPlaneRequest &amp; { readonly name: string; }) =&gt; Promise&lt;InfraResult&lt;boolean&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>setCronsAsync</code></td>
+            <td>method</td>
+            <td><code>(request: WorkersControlPlaneRequest &amp; { readonly name: string; readonly crons: readonly string[]; }) =&gt; Promise&lt;InfraResult&lt;null&gt;&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-workerscontrolplanerequest" data-search="WorkersControlPlaneRequest  type src/types/workers.ts ">
+    <h4>WorkersControlPlaneRequest</h4>
+    
+    <p class="muted">type • <code>src/types/workers.ts:4:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>accountId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>signal</code></td>
+            <td>property</td>
+            <td><code>AbortSignal | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>token</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-workersdeployrequest" data-search="WorkersDeployRequest  type src/types/workers.ts  WorkersArtifact WorkersBinding">
+    <h4>WorkersDeployRequest</h4>
+    
+    <p class="muted">type • <code>src/types/workers.ts:31:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">WorkersArtifact</li><li class="chip">WorkersBinding</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>accountId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>apiRoutes</code></td>
+            <td>property</td>
+            <td><code>readonly string[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>artifact</code></td>
+            <td>property</td>
+            <td><code>WorkersArtifact</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>bindings</code></td>
+            <td>property</td>
+            <td><code>readonly WorkersBinding[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>compatibilityDate</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>name</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>signal</code></td>
+            <td>property</td>
+            <td><code>AbortSignal | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>token</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article>
             </section>
-          </section>
-          <section class="panel">
-            <h2>Component registry</h2>
-            <p class="empty">No components were detected.</p>
-          </section>
-          <section class="panel">
-            <h2>Diagrams</h2>
-            <article
-              class="item"
-              data-search="Architecture overview diagrams/architecture-overview.mmd"
-            >
-              <h3>Architecture overview</h3>
-              <p class="muted"><code>diagrams/architecture-overview.mmd</code></p>
-              <div class="mermaid">
-                graph TD package__ankhorage_infra_workers[&quot;Ankhorage Workers
-                Infrastructure&quot;] entrypoint_src_index_ts[&quot;src/index.ts&quot;]
-                package__ankhorage_infra_workers --&gt; entrypoint_src_index_ts
-                module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_constants_infra_ts
-                module_src_controlPlane_test_ts[&quot;src/controlPlane.test.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_controlPlane_test_ts
-                module_src_controlPlane_test_ts --&gt; module_src_index_ts
-                module_src_controlPlane_test_ts --&gt; module_src_testing_fixtures_ts
-                module_src_destroy_test_ts[&quot;src/destroy.test.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_destroy_test_ts
-                module_src_destroy_test_ts --&gt; module_src_index_ts module_src_destroy_test_ts
-                --&gt; module_src_testing_fixtures_ts
-                module_src_ensure_test_ts[&quot;src/ensure.test.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_ensure_test_ts
-                module_src_ensure_test_ts --&gt; module_src_index_ts module_src_ensure_test_ts
-                --&gt; module_src_testing_fixtures_ts
-                module_src_features_workers_adapters_outbound_cloudflareAssets_ts[&quot;src/features/workers/adapters/outbound/cloudflareAssets.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt;
-                module_src_features_workers_adapters_outbound_cloudflareAssets_ts
-                module_src_features_workers_adapters_outbound_cloudflareAssets_ts --&gt;
-                module_src_features_workers_adapters_outbound_cloudflareHttp_ts
-                module_src_features_workers_adapters_outbound_cloudflareAssets_ts --&gt;
-                module_src_types_workers_ts
-                module_src_features_workers_adapters_outbound_cloudflareDomains_ts[&quot;src/features/workers/adapters/outbound/cloudflareDomains.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt;
-                module_src_features_workers_adapters_outbound_cloudflareDomains_ts
-                module_src_features_workers_adapters_outbound_cloudflareDomains_ts --&gt;
-                module_src_features_workers_adapters_outbound_cloudflareHttp_ts
-                module_src_features_workers_adapters_outbound_cloudflareDomains_ts --&gt;
-                module_src_types_workers_ts
-                module_src_features_workers_adapters_outbound_cloudflareHttp_ts[&quot;src/features/workers/adapters/outbound/cloudflareHttp.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt;
-                module_src_features_workers_adapters_outbound_cloudflareHttp_ts
-                module_src_features_workers_adapters_outbound_cloudflareHttp_ts --&gt;
-                module_src_types_workers_ts
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts[&quot;src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt;
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                --&gt; module_src_features_workers_adapters_outbound_cloudflareAssets_ts
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                --&gt; module_src_features_workers_adapters_outbound_cloudflareDomains_ts
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                --&gt; module_src_features_workers_adapters_outbound_cloudflareHttp_ts
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                --&gt; module_src_types_workers_ts
-                module_src_features_workers_adapters_outbound_createFileArtifactSource_ts[&quot;src/features/workers/adapters/outbound/createFileArtifactSource.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt;
-                module_src_features_workers_adapters_outbound_createFileArtifactSource_ts
-                module_src_features_workers_adapters_outbound_createFileArtifactSource_ts --&gt;
-                module_src_types_workers_ts
-                module_src_features_workers_bindings_ts[&quot;src/features/workers/bindings.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_features_workers_bindings_ts
-                module_src_features_workers_bindings_ts --&gt;
-                module_src_features_workers_support_ts module_src_features_workers_bindings_ts
-                --&gt; module_src_types_workers_ts
-                module_src_features_workers_composition_createInfraAdapter_ts[&quot;src/features/workers/composition/createInfraAdapter.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt;
-                module_src_features_workers_composition_createInfraAdapter_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_constants_infra_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_adapters_outbound_createFileArtifactSource_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_bindings_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_destroy_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_ensure_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_generate_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_status_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_support_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_types_workers_ts
-                module_src_features_workers_destroy_ts[&quot;src/features/workers/destroy.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_features_workers_destroy_ts
-                module_src_features_workers_destroy_ts --&gt; module_src_features_workers_support_ts
-                module_src_features_workers_ensure_ts[&quot;src/features/workers/ensure.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_features_workers_ensure_ts
-                module_src_features_workers_ensure_ts --&gt; module_src_features_workers_bindings_ts
-                module_src_features_workers_ensure_ts --&gt; module_src_features_workers_support_ts
-                module_src_features_workers_ensure_ts --&gt; module_src_types_workers_ts
-                module_src_features_workers_generate_ts[&quot;src/features/workers/generate.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_features_workers_generate_ts
-                module_src_features_workers_generate_ts --&gt;
-                module_src_features_workers_support_ts
-                module_src_features_workers_status_ts[&quot;src/features/workers/status.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_features_workers_status_ts
-                module_src_features_workers_status_ts --&gt; module_src_features_workers_support_ts
-                module_src_features_workers_support_ts[&quot;src/features/workers/support.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_features_workers_support_ts
-                module_src_features_workers_support_ts --&gt; module_src_types_workers_ts
-                module_src_index_ts[&quot;src/index.ts&quot;]
-                module_src_lifecycle_test_ts[&quot;src/lifecycle.test.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_lifecycle_test_ts
-                module_src_lifecycle_test_ts --&gt; module_src_index_ts module_src_lifecycle_test_ts
-                --&gt; module_src_testing_fixtures_ts
-                module_src_outputs_test_ts[&quot;src/outputs.test.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_outputs_test_ts
-                module_src_outputs_test_ts --&gt; module_src_index_ts module_src_outputs_test_ts
-                --&gt; module_src_testing_fixtures_ts
-                module_src_testing_fixtures_ts[&quot;src/testing/fixtures.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_testing_fixtures_ts
-                module_src_testing_fixtures_ts --&gt; module_src_types_workers_ts
-                module_src_types_workers_ts[&quot;src/types/workers.ts&quot;]
-                package__ankhorage_infra_workers -.-&gt; module_src_types_workers_ts
-              </div>
-              <details>
-                <summary>View Mermaid source</summary>
-                <pre>
-graph TD
+    </section>
+    <section class="panel">
+      <h2>Component registry</h2>
+      <p class="empty">No components were detected.</p>
+    </section>
+    <section class="panel">
+      <h2>Diagrams</h2>
+      <article class="item" data-search="Architecture overview diagrams/architecture-overview.mmd">
+    <h3>Architecture overview</h3>
+    <p class="muted"><code>diagrams/architecture-overview.mmd</code></p>
+    <div class="mermaid">graph TD
+  package__ankhorage_infra_workers[&quot;Ankhorage Workers Infrastructure&quot;]
+  entrypoint_src_index_ts[&quot;src/index.ts&quot;]
+  package__ankhorage_infra_workers --&gt; entrypoint_src_index_ts
+  module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_constants_infra_ts
+  module_src_controlPlane_test_ts[&quot;src/controlPlane.test.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_controlPlane_test_ts
+  module_src_controlPlane_test_ts --&gt; module_src_index_ts
+  module_src_controlPlane_test_ts --&gt; module_src_testing_fixtures_ts
+  module_src_destroy_test_ts[&quot;src/destroy.test.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_destroy_test_ts
+  module_src_destroy_test_ts --&gt; module_src_index_ts
+  module_src_destroy_test_ts --&gt; module_src_testing_fixtures_ts
+  module_src_ensure_test_ts[&quot;src/ensure.test.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_ensure_test_ts
+  module_src_ensure_test_ts --&gt; module_src_index_ts
+  module_src_ensure_test_ts --&gt; module_src_testing_fixtures_ts
+  module_src_features_workers_adapters_outbound_cloudflareAssets_ts[&quot;src/features/workers/adapters/outbound/cloudflareAssets.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_adapters_outbound_cloudflareAssets_ts
+  module_src_features_workers_adapters_outbound_cloudflareAssets_ts --&gt; module_src_features_workers_adapters_outbound_cloudflareHttp_ts
+  module_src_features_workers_adapters_outbound_cloudflareAssets_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_adapters_outbound_cloudflareDomains_ts[&quot;src/features/workers/adapters/outbound/cloudflareDomains.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_adapters_outbound_cloudflareDomains_ts
+  module_src_features_workers_adapters_outbound_cloudflareDomains_ts --&gt; module_src_features_workers_adapters_outbound_cloudflareHttp_ts
+  module_src_features_workers_adapters_outbound_cloudflareDomains_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_adapters_outbound_cloudflareHttp_ts[&quot;src/features/workers/adapters/outbound/cloudflareHttp.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_adapters_outbound_cloudflareHttp_ts
+  module_src_features_workers_adapters_outbound_cloudflareHttp_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts[&quot;src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts --&gt; module_src_features_workers_adapters_outbound_cloudflareAssets_ts
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts --&gt; module_src_features_workers_adapters_outbound_cloudflareDomains_ts
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts --&gt; module_src_features_workers_adapters_outbound_cloudflareHttp_ts
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_adapters_outbound_createFileArtifactSource_ts[&quot;src/features/workers/adapters/outbound/createFileArtifactSource.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_adapters_outbound_createFileArtifactSource_ts
+  module_src_features_workers_adapters_outbound_createFileArtifactSource_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_bindings_ts[&quot;src/features/workers/bindings.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_bindings_ts
+  module_src_features_workers_bindings_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_bindings_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_composition_createInfraAdapter_ts[&quot;src/features/workers/composition/createInfraAdapter.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_composition_createInfraAdapter_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_constants_infra_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_adapters_outbound_createFileArtifactSource_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_bindings_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_destroy_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_ensure_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_generate_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_status_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_destroy_ts[&quot;src/features/workers/destroy.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_destroy_ts
+  module_src_features_workers_destroy_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_ensure_ts[&quot;src/features/workers/ensure.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_ensure_ts
+  module_src_features_workers_ensure_ts --&gt; module_src_features_workers_bindings_ts
+  module_src_features_workers_ensure_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_ensure_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_generate_ts[&quot;src/features/workers/generate.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_generate_ts
+  module_src_features_workers_generate_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_status_ts[&quot;src/features/workers/status.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_status_ts
+  module_src_features_workers_status_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_support_ts[&quot;src/features/workers/support.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_features_workers_support_ts
+  module_src_features_workers_support_ts --&gt; module_src_types_workers_ts
+  module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_lifecycle_test_ts[&quot;src/lifecycle.test.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_lifecycle_test_ts
+  module_src_lifecycle_test_ts --&gt; module_src_index_ts
+  module_src_lifecycle_test_ts --&gt; module_src_testing_fixtures_ts
+  module_src_outputs_test_ts[&quot;src/outputs.test.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_outputs_test_ts
+  module_src_outputs_test_ts --&gt; module_src_index_ts
+  module_src_outputs_test_ts --&gt; module_src_testing_fixtures_ts
+  module_src_testing_fixtures_ts[&quot;src/testing/fixtures.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_testing_fixtures_ts
+  module_src_testing_fixtures_ts --&gt; module_src_types_workers_ts
+  module_src_types_workers_ts[&quot;src/types/workers.ts&quot;]
+  package__ankhorage_infra_workers -.-&gt; module_src_types_workers_ts
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>graph TD
   package__ankhorage_infra_workers[&quot;Ankhorage Workers Infrastructure&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_infra_workers --&gt; entrypoint_src_index_ts
@@ -1544,99 +942,76 @@ graph TD
   module_src_types_workers_ts[&quot;src/types/workers.ts&quot;]
   package__ankhorage_infra_workers -.-&gt; module_src_types_workers_ts
 </pre>
-              </details>
-            </article>
-            <article
-              class="item"
-              data-search="Module relationships diagrams/module-relationships.mmd"
-            >
-              <h3>Module relationships</h3>
-              <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
-              <div class="mermaid">
-                graph LR module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
-                module_src_controlPlane_test_ts[&quot;src/controlPlane.test.ts&quot;]
-                module_src_destroy_test_ts[&quot;src/destroy.test.ts&quot;]
-                module_src_ensure_test_ts[&quot;src/ensure.test.ts&quot;]
-                module_src_features_workers_adapters_outbound_cloudflareAssets_ts[&quot;src/features/workers/adapters/outbound/cloudflareAssets.ts&quot;]
-                module_src_features_workers_adapters_outbound_cloudflareDomains_ts[&quot;src/features/workers/adapters/outbound/cloudflareDomains.ts&quot;]
-                module_src_features_workers_adapters_outbound_cloudflareHttp_ts[&quot;src/features/workers/adapters/outbound/cloudflareHttp.ts&quot;]
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts[&quot;src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts&quot;]
-                module_src_features_workers_adapters_outbound_createFileArtifactSource_ts[&quot;src/features/workers/adapters/outbound/createFileArtifactSource.ts&quot;]
-                module_src_features_workers_bindings_ts[&quot;src/features/workers/bindings.ts&quot;]
-                module_src_features_workers_composition_createInfraAdapter_ts[&quot;src/features/workers/composition/createInfraAdapter.ts&quot;]
-                module_src_features_workers_destroy_ts[&quot;src/features/workers/destroy.ts&quot;]
-                module_src_features_workers_ensure_ts[&quot;src/features/workers/ensure.ts&quot;]
-                module_src_features_workers_generate_ts[&quot;src/features/workers/generate.ts&quot;]
-                module_src_features_workers_status_ts[&quot;src/features/workers/status.ts&quot;]
-                module_src_features_workers_support_ts[&quot;src/features/workers/support.ts&quot;]
-                module_src_index_ts[&quot;src/index.ts&quot;]
-                module_src_lifecycle_test_ts[&quot;src/lifecycle.test.ts&quot;]
-                module_src_outputs_test_ts[&quot;src/outputs.test.ts&quot;]
-                module_src_testing_fixtures_ts[&quot;src/testing/fixtures.ts&quot;]
-                module_src_types_workers_ts[&quot;src/types/workers.ts&quot;]
-                module_src_controlPlane_test_ts --&gt; module_src_index_ts
-                module_src_controlPlane_test_ts --&gt; module_src_testing_fixtures_ts
-                module_src_destroy_test_ts --&gt; module_src_index_ts module_src_destroy_test_ts
-                --&gt; module_src_testing_fixtures_ts module_src_ensure_test_ts --&gt;
-                module_src_index_ts module_src_ensure_test_ts --&gt; module_src_testing_fixtures_ts
-                module_src_features_workers_adapters_outbound_cloudflareAssets_ts --&gt;
-                module_src_features_workers_adapters_outbound_cloudflareHttp_ts
-                module_src_features_workers_adapters_outbound_cloudflareAssets_ts --&gt;
-                module_src_types_workers_ts
-                module_src_features_workers_adapters_outbound_cloudflareDomains_ts --&gt;
-                module_src_features_workers_adapters_outbound_cloudflareHttp_ts
-                module_src_features_workers_adapters_outbound_cloudflareDomains_ts --&gt;
-                module_src_types_workers_ts
-                module_src_features_workers_adapters_outbound_cloudflareHttp_ts --&gt;
-                module_src_types_workers_ts
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                --&gt; module_src_features_workers_adapters_outbound_cloudflareAssets_ts
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                --&gt; module_src_features_workers_adapters_outbound_cloudflareDomains_ts
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                --&gt; module_src_features_workers_adapters_outbound_cloudflareHttp_ts
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                --&gt; module_src_types_workers_ts
-                module_src_features_workers_adapters_outbound_createFileArtifactSource_ts --&gt;
-                module_src_types_workers_ts module_src_features_workers_bindings_ts --&gt;
-                module_src_features_workers_support_ts module_src_features_workers_bindings_ts
-                --&gt; module_src_types_workers_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_constants_infra_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_adapters_outbound_createFileArtifactSource_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_bindings_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_destroy_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_ensure_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_generate_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_status_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_features_workers_support_ts
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                module_src_types_workers_ts module_src_features_workers_destroy_ts --&gt;
-                module_src_features_workers_support_ts module_src_features_workers_ensure_ts --&gt;
-                module_src_features_workers_bindings_ts module_src_features_workers_ensure_ts --&gt;
-                module_src_features_workers_support_ts module_src_features_workers_ensure_ts --&gt;
-                module_src_types_workers_ts module_src_features_workers_generate_ts --&gt;
-                module_src_features_workers_support_ts module_src_features_workers_status_ts --&gt;
-                module_src_features_workers_support_ts module_src_features_workers_support_ts --&gt;
-                module_src_types_workers_ts module_src_lifecycle_test_ts --&gt; module_src_index_ts
-                module_src_lifecycle_test_ts --&gt; module_src_testing_fixtures_ts
-                module_src_outputs_test_ts --&gt; module_src_index_ts module_src_outputs_test_ts
-                --&gt; module_src_testing_fixtures_ts module_src_testing_fixtures_ts --&gt;
-                module_src_types_workers_ts
-              </div>
-              <details>
-                <summary>View Mermaid source</summary>
-                <pre>
-graph LR
+    </details>
+  </article><article class="item" data-search="Module relationships diagrams/module-relationships.mmd">
+    <h3>Module relationships</h3>
+    <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
+    <div class="mermaid">graph LR
+  module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
+  module_src_controlPlane_test_ts[&quot;src/controlPlane.test.ts&quot;]
+  module_src_destroy_test_ts[&quot;src/destroy.test.ts&quot;]
+  module_src_ensure_test_ts[&quot;src/ensure.test.ts&quot;]
+  module_src_features_workers_adapters_outbound_cloudflareAssets_ts[&quot;src/features/workers/adapters/outbound/cloudflareAssets.ts&quot;]
+  module_src_features_workers_adapters_outbound_cloudflareDomains_ts[&quot;src/features/workers/adapters/outbound/cloudflareDomains.ts&quot;]
+  module_src_features_workers_adapters_outbound_cloudflareHttp_ts[&quot;src/features/workers/adapters/outbound/cloudflareHttp.ts&quot;]
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts[&quot;src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts&quot;]
+  module_src_features_workers_adapters_outbound_createFileArtifactSource_ts[&quot;src/features/workers/adapters/outbound/createFileArtifactSource.ts&quot;]
+  module_src_features_workers_bindings_ts[&quot;src/features/workers/bindings.ts&quot;]
+  module_src_features_workers_composition_createInfraAdapter_ts[&quot;src/features/workers/composition/createInfraAdapter.ts&quot;]
+  module_src_features_workers_destroy_ts[&quot;src/features/workers/destroy.ts&quot;]
+  module_src_features_workers_ensure_ts[&quot;src/features/workers/ensure.ts&quot;]
+  module_src_features_workers_generate_ts[&quot;src/features/workers/generate.ts&quot;]
+  module_src_features_workers_status_ts[&quot;src/features/workers/status.ts&quot;]
+  module_src_features_workers_support_ts[&quot;src/features/workers/support.ts&quot;]
+  module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_lifecycle_test_ts[&quot;src/lifecycle.test.ts&quot;]
+  module_src_outputs_test_ts[&quot;src/outputs.test.ts&quot;]
+  module_src_testing_fixtures_ts[&quot;src/testing/fixtures.ts&quot;]
+  module_src_types_workers_ts[&quot;src/types/workers.ts&quot;]
+  module_src_controlPlane_test_ts --&gt; module_src_index_ts
+  module_src_controlPlane_test_ts --&gt; module_src_testing_fixtures_ts
+  module_src_destroy_test_ts --&gt; module_src_index_ts
+  module_src_destroy_test_ts --&gt; module_src_testing_fixtures_ts
+  module_src_ensure_test_ts --&gt; module_src_index_ts
+  module_src_ensure_test_ts --&gt; module_src_testing_fixtures_ts
+  module_src_features_workers_adapters_outbound_cloudflareAssets_ts --&gt; module_src_features_workers_adapters_outbound_cloudflareHttp_ts
+  module_src_features_workers_adapters_outbound_cloudflareAssets_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_adapters_outbound_cloudflareDomains_ts --&gt; module_src_features_workers_adapters_outbound_cloudflareHttp_ts
+  module_src_features_workers_adapters_outbound_cloudflareDomains_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_adapters_outbound_cloudflareHttp_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts --&gt; module_src_features_workers_adapters_outbound_cloudflareAssets_ts
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts --&gt; module_src_features_workers_adapters_outbound_cloudflareDomains_ts
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts --&gt; module_src_features_workers_adapters_outbound_cloudflareHttp_ts
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_adapters_outbound_createFileArtifactSource_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_bindings_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_bindings_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_constants_infra_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_adapters_outbound_createFileArtifactSource_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_bindings_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_destroy_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_ensure_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_generate_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_status_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_destroy_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_ensure_ts --&gt; module_src_features_workers_bindings_ts
+  module_src_features_workers_ensure_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_ensure_ts --&gt; module_src_types_workers_ts
+  module_src_features_workers_generate_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_status_ts --&gt; module_src_features_workers_support_ts
+  module_src_features_workers_support_ts --&gt; module_src_types_workers_ts
+  module_src_lifecycle_test_ts --&gt; module_src_index_ts
+  module_src_lifecycle_test_ts --&gt; module_src_testing_fixtures_ts
+  module_src_outputs_test_ts --&gt; module_src_index_ts
+  module_src_outputs_test_ts --&gt; module_src_testing_fixtures_ts
+  module_src_testing_fixtures_ts --&gt; module_src_types_workers_ts
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>graph LR
   module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
   module_src_controlPlane_test_ts[&quot;src/controlPlane.test.ts&quot;]
   module_src_destroy_test_ts[&quot;src/destroy.test.ts&quot;]
@@ -1699,74 +1074,71 @@ graph LR
   module_src_outputs_test_ts --&gt; module_src_testing_fixtures_ts
   module_src_testing_fixtures_ts --&gt; module_src_types_workers_ts
 </pre>
-              </details>
-            </article>
-            <article class="item" data-search="Export graph diagrams/export-graph.mmd">
-              <h3>Export graph</h3>
-              <p class="muted"><code>diagrams/export-graph.mmd</code></p>
-              <div class="mermaid">
-                graph LR module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
-                module_src_controlPlane_test_ts[&quot;src/controlPlane.test.ts&quot;]
-                module_src_destroy_test_ts[&quot;src/destroy.test.ts&quot;]
-                module_src_ensure_test_ts[&quot;src/ensure.test.ts&quot;]
-                module_src_features_workers_adapters_outbound_cloudflareAssets_ts[&quot;src/features/workers/adapters/outbound/cloudflareAssets.ts&quot;]
-                module_src_features_workers_adapters_outbound_cloudflareDomains_ts[&quot;src/features/workers/adapters/outbound/cloudflareDomains.ts&quot;]
-                module_src_features_workers_adapters_outbound_cloudflareHttp_ts[&quot;src/features/workers/adapters/outbound/cloudflareHttp.ts&quot;]
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts[&quot;src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts&quot;]
-                module_src_features_workers_adapters_outbound_createFileArtifactSource_ts[&quot;src/features/workers/adapters/outbound/createFileArtifactSource.ts&quot;]
-                module_src_features_workers_bindings_ts[&quot;src/features/workers/bindings.ts&quot;]
-                module_src_features_workers_composition_createInfraAdapter_ts[&quot;src/features/workers/composition/createInfraAdapter.ts&quot;]
-                module_src_features_workers_destroy_ts[&quot;src/features/workers/destroy.ts&quot;]
-                module_src_features_workers_ensure_ts[&quot;src/features/workers/ensure.ts&quot;]
-                module_src_features_workers_generate_ts[&quot;src/features/workers/generate.ts&quot;]
-                module_src_features_workers_status_ts[&quot;src/features/workers/status.ts&quot;]
-                module_src_features_workers_support_ts[&quot;src/features/workers/support.ts&quot;]
-                module_src_index_ts[&quot;src/index.ts&quot;]
-                module_src_lifecycle_test_ts[&quot;src/lifecycle.test.ts&quot;]
-                module_src_outputs_test_ts[&quot;src/outputs.test.ts&quot;]
-                module_src_testing_fixtures_ts[&quot;src/testing/fixtures.ts&quot;]
-                module_src_types_workers_ts[&quot;src/types/workers.ts&quot;]
-                export_createFetchWorkersControlPlane[&quot;createFetchWorkersControlPlane&quot;]
-                module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts
-                --&gt; export_createFetchWorkersControlPlane export_createFetchWorkersControlPlane
-                -.-&gt; export_WorkersControlPlane
-                export_createFileArtifactSource[&quot;createFileArtifactSource&quot;]
-                module_src_features_workers_adapters_outbound_createFileArtifactSource_ts --&gt;
-                export_createFileArtifactSource export_createFileArtifactSource -.-&gt;
-                export_WorkersArtifactSource
-                export_createInfraAdapter[&quot;createInfraAdapter&quot;]
-                module_src_features_workers_composition_createInfraAdapter_ts --&gt;
-                export_createInfraAdapter export_createInfraAdapter -.-&gt;
-                export_WorkersAdapterOptions
-                export_infraAdapterDescriptor[&quot;infraAdapterDescriptor&quot;]
-                module_src_constants_infra_ts --&gt; export_infraAdapterDescriptor
-                export_WorkersAdapterOptions[&quot;WorkersAdapterOptions&quot;]
-                module_src_types_workers_ts --&gt; export_WorkersAdapterOptions
-                export_WorkersAdapterOptions -.-&gt; export_WorkersArtifactSource
-                export_WorkersAdapterOptions -.-&gt; export_WorkersControlPlane
-                export_WorkersArtifact[&quot;WorkersArtifact&quot;] module_src_types_workers_ts
-                --&gt; export_WorkersArtifact export_WorkersArtifact -.-&gt; export_WorkersAsset
-                export_WorkersArtifactSource[&quot;WorkersArtifactSource&quot;]
-                module_src_types_workers_ts --&gt; export_WorkersArtifactSource
-                export_WorkersArtifactSource -.-&gt; export_WorkersArtifact
-                export_WorkersAsset[&quot;WorkersAsset&quot;] module_src_types_workers_ts --&gt;
-                export_WorkersAsset export_WorkersBinding[&quot;WorkersBinding&quot;]
-                module_src_types_workers_ts --&gt; export_WorkersBinding
-                export_WorkersControlPlane[&quot;WorkersControlPlane&quot;]
-                module_src_types_workers_ts --&gt; export_WorkersControlPlane
-                export_WorkersControlPlane -.-&gt; export_WorkersControlPlaneRequest
-                export_WorkersControlPlane -.-&gt; export_WorkersDeployRequest
-                export_WorkersControlPlaneRequest[&quot;WorkersControlPlaneRequest&quot;]
-                module_src_types_workers_ts --&gt; export_WorkersControlPlaneRequest
-                export_WorkersDeployRequest[&quot;WorkersDeployRequest&quot;]
-                module_src_types_workers_ts --&gt; export_WorkersDeployRequest
-                export_WorkersDeployRequest -.-&gt; export_WorkersArtifact
-                export_WorkersDeployRequest -.-&gt; export_WorkersBinding
-              </div>
-              <details>
-                <summary>View Mermaid source</summary>
-                <pre>
-graph LR
+    </details>
+  </article><article class="item" data-search="Export graph diagrams/export-graph.mmd">
+    <h3>Export graph</h3>
+    <p class="muted"><code>diagrams/export-graph.mmd</code></p>
+    <div class="mermaid">graph LR
+  module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
+  module_src_controlPlane_test_ts[&quot;src/controlPlane.test.ts&quot;]
+  module_src_destroy_test_ts[&quot;src/destroy.test.ts&quot;]
+  module_src_ensure_test_ts[&quot;src/ensure.test.ts&quot;]
+  module_src_features_workers_adapters_outbound_cloudflareAssets_ts[&quot;src/features/workers/adapters/outbound/cloudflareAssets.ts&quot;]
+  module_src_features_workers_adapters_outbound_cloudflareDomains_ts[&quot;src/features/workers/adapters/outbound/cloudflareDomains.ts&quot;]
+  module_src_features_workers_adapters_outbound_cloudflareHttp_ts[&quot;src/features/workers/adapters/outbound/cloudflareHttp.ts&quot;]
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts[&quot;src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts&quot;]
+  module_src_features_workers_adapters_outbound_createFileArtifactSource_ts[&quot;src/features/workers/adapters/outbound/createFileArtifactSource.ts&quot;]
+  module_src_features_workers_bindings_ts[&quot;src/features/workers/bindings.ts&quot;]
+  module_src_features_workers_composition_createInfraAdapter_ts[&quot;src/features/workers/composition/createInfraAdapter.ts&quot;]
+  module_src_features_workers_destroy_ts[&quot;src/features/workers/destroy.ts&quot;]
+  module_src_features_workers_ensure_ts[&quot;src/features/workers/ensure.ts&quot;]
+  module_src_features_workers_generate_ts[&quot;src/features/workers/generate.ts&quot;]
+  module_src_features_workers_status_ts[&quot;src/features/workers/status.ts&quot;]
+  module_src_features_workers_support_ts[&quot;src/features/workers/support.ts&quot;]
+  module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_lifecycle_test_ts[&quot;src/lifecycle.test.ts&quot;]
+  module_src_outputs_test_ts[&quot;src/outputs.test.ts&quot;]
+  module_src_testing_fixtures_ts[&quot;src/testing/fixtures.ts&quot;]
+  module_src_types_workers_ts[&quot;src/types/workers.ts&quot;]
+  export_createFetchWorkersControlPlane[&quot;createFetchWorkersControlPlane&quot;]
+  module_src_features_workers_adapters_outbound_createFetchWorkersControlPlane_ts --&gt; export_createFetchWorkersControlPlane
+  export_createFetchWorkersControlPlane -.-&gt; export_WorkersControlPlane
+  export_createFileArtifactSource[&quot;createFileArtifactSource&quot;]
+  module_src_features_workers_adapters_outbound_createFileArtifactSource_ts --&gt; export_createFileArtifactSource
+  export_createFileArtifactSource -.-&gt; export_WorkersArtifactSource
+  export_createInfraAdapter[&quot;createInfraAdapter&quot;]
+  module_src_features_workers_composition_createInfraAdapter_ts --&gt; export_createInfraAdapter
+  export_createInfraAdapter -.-&gt; export_WorkersAdapterOptions
+  export_infraAdapterDescriptor[&quot;infraAdapterDescriptor&quot;]
+  module_src_constants_infra_ts --&gt; export_infraAdapterDescriptor
+  export_WorkersAdapterOptions[&quot;WorkersAdapterOptions&quot;]
+  module_src_types_workers_ts --&gt; export_WorkersAdapterOptions
+  export_WorkersAdapterOptions -.-&gt; export_WorkersArtifactSource
+  export_WorkersAdapterOptions -.-&gt; export_WorkersControlPlane
+  export_WorkersArtifact[&quot;WorkersArtifact&quot;]
+  module_src_types_workers_ts --&gt; export_WorkersArtifact
+  export_WorkersArtifact -.-&gt; export_WorkersAsset
+  export_WorkersArtifactSource[&quot;WorkersArtifactSource&quot;]
+  module_src_types_workers_ts --&gt; export_WorkersArtifactSource
+  export_WorkersArtifactSource -.-&gt; export_WorkersArtifact
+  export_WorkersAsset[&quot;WorkersAsset&quot;]
+  module_src_types_workers_ts --&gt; export_WorkersAsset
+  export_WorkersBinding[&quot;WorkersBinding&quot;]
+  module_src_types_workers_ts --&gt; export_WorkersBinding
+  export_WorkersControlPlane[&quot;WorkersControlPlane&quot;]
+  module_src_types_workers_ts --&gt; export_WorkersControlPlane
+  export_WorkersControlPlane -.-&gt; export_WorkersControlPlaneRequest
+  export_WorkersControlPlane -.-&gt; export_WorkersDeployRequest
+  export_WorkersControlPlaneRequest[&quot;WorkersControlPlaneRequest&quot;]
+  module_src_types_workers_ts --&gt; export_WorkersControlPlaneRequest
+  export_WorkersDeployRequest[&quot;WorkersDeployRequest&quot;]
+  module_src_types_workers_ts --&gt; export_WorkersDeployRequest
+  export_WorkersDeployRequest -.-&gt; export_WorkersArtifact
+  export_WorkersDeployRequest -.-&gt; export_WorkersBinding
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>graph LR
   module_src_constants_infra_ts[&quot;src/constants/infra.ts&quot;]
   module_src_controlPlane_test_ts[&quot;src/controlPlane.test.ts&quot;]
   module_src_destroy_test_ts[&quot;src/destroy.test.ts&quot;]
@@ -1824,30 +1196,22 @@ graph LR
   export_WorkersDeployRequest -.-&gt; export_WorkersArtifact
   export_WorkersDeployRequest -.-&gt; export_WorkersBinding
 </pre>
-              </details>
-            </article>
-            <article
-              class="item"
-              data-search="createInfraAdapter sequence diagrams/sequences/create-infra-adapter.mmd"
-            >
-              <h3>createInfraAdapter sequence</h3>
-              <p class="muted"><code>diagrams/sequences/create-infra-adapter.mmd</code></p>
-              <div class="mermaid">
-                sequenceDiagram participant participant_createFetchWorkersControlPlane as
-                createFetchWorkersControlPlane participant participant_createFileArtifactSource as
-                createFileArtifactSource participant participant_createInfraAdapter as
-                createInfraAdapter
-                participant_createInfraAdapter-&gt;&gt;participant_createFetchWorkersControlPlane:
-                createFetchWorkersControlPlane()
-                participant_createFetchWorkersControlPlane--&gt;&gt;participant_createInfraAdapter:
-                return participant_createInfraAdapter-&gt;&gt;participant_createFileArtifactSource:
-                createFileArtifactSource()
-                participant_createFileArtifactSource--&gt;&gt;participant_createInfraAdapter: return
-              </div>
-              <details>
-                <summary>View Mermaid source</summary>
-                <pre>
-sequenceDiagram
+    </details>
+  </article><article class="item" data-search="createInfraAdapter sequence diagrams/sequences/create-infra-adapter.mmd">
+    <h3>createInfraAdapter sequence</h3>
+    <p class="muted"><code>diagrams/sequences/create-infra-adapter.mmd</code></p>
+    <div class="mermaid">sequenceDiagram
+  participant participant_createFetchWorkersControlPlane as createFetchWorkersControlPlane
+  participant participant_createFileArtifactSource as createFileArtifactSource
+  participant participant_createInfraAdapter as createInfraAdapter
+  participant_createInfraAdapter-&gt;&gt;participant_createFetchWorkersControlPlane: createFetchWorkersControlPlane()
+  participant_createFetchWorkersControlPlane--&gt;&gt;participant_createInfraAdapter: return
+  participant_createInfraAdapter-&gt;&gt;participant_createFileArtifactSource: createFileArtifactSource()
+  participant_createFileArtifactSource--&gt;&gt;participant_createInfraAdapter: return
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>sequenceDiagram
   participant participant_createFetchWorkersControlPlane as createFetchWorkersControlPlane
   participant participant_createFileArtifactSource as createFileArtifactSource
   participant participant_createInfraAdapter as createInfraAdapter
@@ -1856,549 +1220,286 @@ sequenceDiagram
   participant_createInfraAdapter-&gt;&gt;participant_createFileArtifactSource: createFileArtifactSource()
   participant_createFileArtifactSource--&gt;&gt;participant_createInfraAdapter: return
 </pre>
-              </details>
-            </article>
-          </section>
+    </details>
+  </article>
+    </section>
           <section class="panel" data-search="donation sponsor support">
             <h2>Donation</h2>
             <p>If this project is useful to you, you can support its continued development.</p>
             <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
           </section>
         </section>
-        <section
-          id="view-src-controlplane-test-ts"
-          class="view"
-          data-view="src/controlPlane.test.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/controlPlane.test.ts</h2>
-            <article class="item" data-search="scriptedFetch src/controlPlane.test.ts ">
-              <h3>scriptedFetch</h3>
-              <p class="muted"><code>src/controlPlane.test.ts:14:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-adapters-outbound-cloudflareassets-ts"
-          class="view"
-          data-view="src/features/workers/adapters/outbound/cloudflareAssets.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/adapters/outbound/cloudflareAssets.ts</h2>
-            <article
-              class="item"
-              data-search="uploadAssetsAsync src/features/workers/adapters/outbound/cloudflareAssets.ts "
-            >
-              <h3>uploadAssetsAsync</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareAssets.ts:32:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="uploadBucketsAsync src/features/workers/adapters/outbound/cloudflareAssets.ts "
-            >
-              <h3>uploadBucketsAsync</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareAssets.ts:58:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="hashAsset src/features/workers/adapters/outbound/cloudflareAssets.ts "
-            >
-              <h3>hashAsset</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareAssets.ts:92:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="mimeOf src/features/workers/adapters/outbound/cloudflareAssets.ts "
-            >
-              <h3>mimeOf</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareAssets.ts:100:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-adapters-outbound-cloudflaredomains-ts"
-          class="view"
-          data-view="src/features/workers/adapters/outbound/cloudflareDomains.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/adapters/outbound/cloudflareDomains.ts</h2>
-            <article
-              class="item"
-              data-search="listCronsAsync src/features/workers/adapters/outbound/cloudflareDomains.ts "
-            >
-              <h3>listCronsAsync</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareDomains.ts:16:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="attachDomainAsync src/features/workers/adapters/outbound/cloudflareDomains.ts "
-            >
-              <h3>attachDomainAsync</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareDomains.ts:40:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="detachDomainAsync src/features/workers/adapters/outbound/cloudflareDomains.ts "
-            >
-              <h3>detachDomainAsync</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareDomains.ts:79:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="domainIdsAsync src/features/workers/adapters/outbound/cloudflareDomains.ts "
-            >
-              <h3>domainIdsAsync</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareDomains.ts:98:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="hasAny src/features/workers/adapters/outbound/cloudflareDomains.ts "
-            >
-              <h3>hasAny</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareDomains.ts:117:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-adapters-outbound-cloudflarehttp-ts"
-          class="view"
-          data-view="src/features/workers/adapters/outbound/cloudflareHttp.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/adapters/outbound/cloudflareHttp.ts</h2>
-            <article
-              class="item"
-              data-search="scriptPath src/features/workers/adapters/outbound/cloudflareHttp.ts "
-            >
-              <h3>scriptPath</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareHttp.ts:11:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="emptyAsync src/features/workers/adapters/outbound/cloudflareHttp.ts "
-            >
-              <h3>emptyAsync</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareHttp.ts:16:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="resultAsync src/features/workers/adapters/outbound/cloudflareHttp.ts "
-            >
-              <h3>resultAsync</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareHttp.ts:28:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="sendAsync src/features/workers/adapters/outbound/cloudflareHttp.ts "
-            >
-              <h3>sendAsync</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareHttp.ts:48:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="isRecord src/features/workers/adapters/outbound/cloudflareHttp.ts "
-            >
-              <h3>isRecord</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareHttp.ts:73:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="failure src/features/workers/adapters/outbound/cloudflareHttp.ts "
-            >
-              <h3>failure</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareHttp.ts:78:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="unavailable src/features/workers/adapters/outbound/cloudflareHttp.ts "
-            >
-              <h3>unavailable</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareHttp.ts:83:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="invalidResponse src/features/workers/adapters/outbound/cloudflareHttp.ts "
-            >
-              <h3>invalidResponse</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/cloudflareHttp.ts:91:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-adapters-outbound-createfetchworkerscontrolplane-ts"
-          class="view"
-          data-view="src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts</h2>
-            <article
-              class="item"
-              data-search="createFetchWorkersControlPlane src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts "
-            >
-              <h3>createFetchWorkersControlPlane</h3>
-              <p class="muted">
-                <code
-                  >src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts:27:1</code
-                >
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="scriptExistsAsync src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts "
-            >
-              <h3>scriptExistsAsync</h3>
-              <p class="muted">
-                <code
-                  >src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts:49:1</code
-                >
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="deployAsync src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts "
-            >
-              <h3>deployAsync</h3>
-              <p class="muted">
-                <code
-                  >src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts:71:1</code
-                >
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-adapters-outbound-createfileartifactsource-ts"
-          class="view"
-          data-view="src/features/workers/adapters/outbound/createFileArtifactSource.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/adapters/outbound/createFileArtifactSource.ts</h2>
-            <article
-              class="item"
-              data-search="createFileArtifactSource src/features/workers/adapters/outbound/createFileArtifactSource.ts "
-            >
-              <h3>createFileArtifactSource</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/createFileArtifactSource.ts:9:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="contained src/features/workers/adapters/outbound/createFileArtifactSource.ts "
-            >
-              <h3>contained</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/createFileArtifactSource.ts:39:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="listFilesAsync src/features/workers/adapters/outbound/createFileArtifactSource.ts "
-            >
-              <h3>listFilesAsync</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/createFileArtifactSource.ts:48:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="unreadable src/features/workers/adapters/outbound/createFileArtifactSource.ts "
-            >
-              <h3>unreadable</h3>
-              <p class="muted">
-                <code>src/features/workers/adapters/outbound/createFileArtifactSource.ts:63:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-bindings-ts"
-          class="view"
-          data-view="src/features/workers/bindings.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/bindings.ts</h2>
-            <article class="item" data-search="bindingsAsync src/features/workers/bindings.ts ">
-              <h3>bindingsAsync</h3>
-              <p class="muted"><code>src/features/workers/bindings.ts:7:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="secretBindingsAsync src/features/workers/bindings.ts "
-            >
-              <h3>secretBindingsAsync</h3>
-              <p class="muted"><code>src/features/workers/bindings.ts:33:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-composition-createinfraadapter-ts"
-          class="view"
-          data-view="src/features/workers/composition/createInfraAdapter.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/composition/createInfraAdapter.ts</h2>
-            <article
-              class="item"
-              data-search="createInfraAdapter src/features/workers/composition/createInfraAdapter.ts "
-            >
-              <h3>createInfraAdapter</h3>
-              <p class="muted">
-                <code>src/features/workers/composition/createInfraAdapter.ts:28:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="validateAsync src/features/workers/composition/createInfraAdapter.ts "
-            >
-              <h3>validateAsync</h3>
-              <p class="muted">
-                <code>src/features/workers/composition/createInfraAdapter.ts:45:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="plan src/features/workers/composition/createInfraAdapter.ts "
-            >
-              <h3>plan</h3>
-              <p class="muted">
-                <code>src/features/workers/composition/createInfraAdapter.ts:64:1</code>
-              </p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-destroy-ts"
-          class="view"
-          data-view="src/features/workers/destroy.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/destroy.ts</h2>
-            <article class="item" data-search="destroyAsync src/features/workers/destroy.ts ">
-              <h3>destroyAsync</h3>
-              <p class="muted"><code>src/features/workers/destroy.ts:18:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-ensure-ts"
-          class="view"
-          data-view="src/features/workers/ensure.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/ensure.ts</h2>
-            <article class="item" data-search="ensureAsync src/features/workers/ensure.ts ">
-              <h3>ensureAsync</h3>
-              <p class="muted"><code>src/features/workers/ensure.ts:23:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="ensureDomainAsync src/features/workers/ensure.ts ">
-              <h3>ensureDomainAsync</h3>
-              <p class="muted"><code>src/features/workers/ensure.ts:71:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="ownedResources src/features/workers/ensure.ts ">
-              <h3>ownedResources</h3>
-              <p class="muted"><code>src/features/workers/ensure.ts:93:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="outputs src/features/workers/ensure.ts ">
-              <h3>outputs</h3>
-              <p class="muted"><code>src/features/workers/ensure.ts:108:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-generate-ts"
-          class="view"
-          data-view="src/features/workers/generate.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/generate.ts</h2>
-            <article class="item" data-search="generate src/features/workers/generate.ts ">
-              <h3>generate</h3>
-              <p class="muted"><code>src/features/workers/generate.ts:10:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-status-ts"
-          class="view"
-          data-view="src/features/workers/status.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/status.ts</h2>
-            <article class="item" data-search="statusAsync src/features/workers/status.ts ">
-              <h3>statusAsync</h3>
-              <p class="muted"><code>src/features/workers/status.ts:10:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-features-workers-support-ts"
-          class="view"
-          data-view="src/features/workers/support.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/features/workers/support.ts</h2>
-            <article class="item" data-search="requestAsync src/features/workers/support.ts ">
-              <h3>requestAsync</h3>
-              <p class="muted"><code>src/features/workers/support.ts:22:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="resourceIds src/features/workers/support.ts ">
-              <h3>resourceIds</h3>
-              <p class="muted"><code>src/features/workers/support.ts:50:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="scriptName src/features/workers/support.ts ">
-              <h3>scriptName</h3>
-              <p class="muted"><code>src/features/workers/support.ts:59:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="identity src/features/workers/support.ts ">
-              <h3>identity</h3>
-              <p class="muted"><code>src/features/workers/support.ts:67:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="wasOwned src/features/workers/support.ts ">
-              <h3>wasOwned</h3>
-              <p class="muted"><code>src/features/workers/support.ts:80:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="failure src/features/workers/support.ts ">
-              <h3>failure</h3>
-              <p class="muted"><code>src/features/workers/support.ts:93:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
-        <section
-          id="view-src-testing-fixtures-ts"
-          class="view"
-          data-view="src/testing/fixtures.ts"
-          hidden
-        >
-          <section class="panel">
-            <h2>src/testing/fixtures.ts</h2>
-            <article class="item" data-search="ok src/testing/fixtures.ts ">
-              <h3>ok</h3>
-              <p class="muted"><code>src/testing/fixtures.ts:13:14</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="bytes src/testing/fixtures.ts ">
-              <h3>bytes</h3>
-              <p class="muted"><code>src/testing/fixtures.ts:14:14</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="owned src/testing/fixtures.ts ">
-              <h3>owned</h3>
-              <p class="muted"><code>src/testing/fixtures.ts:32:14</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="ledger src/testing/fixtures.ts ">
-              <h3>ledger</h3>
-              <p class="muted"><code>src/testing/fixtures.ts:44:14</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="context src/testing/fixtures.ts ">
-              <h3>context</h3>
-              <p class="muted"><code>src/testing/fixtures.ts:54:14</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="fakeControlPlane src/testing/fixtures.ts ">
-              <h3>fakeControlPlane</h3>
-              <p class="muted"><code>src/testing/fixtures.ts:81:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article class="item" data-search="step src/testing/fixtures.ts ">
-              <h3>step</h3>
-              <p class="muted"><code>src/testing/fixtures.ts:84:9</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-          </section>
-        </section>
+        <section id="view-src-controlplane-test-ts" class="view" data-view="src/controlPlane.test.ts" hidden>
+    <section class="panel">
+      <h2>src/controlPlane.test.ts</h2>
+      <article class="item" data-search="scriptedFetch src/controlPlane.test.ts ">
+    <h3>scriptedFetch</h3>
+    <p class="muted"><code>src/controlPlane.test.ts:14:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-adapters-outbound-cloudflareassets-ts" class="view" data-view="src/features/workers/adapters/outbound/cloudflareAssets.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/adapters/outbound/cloudflareAssets.ts</h2>
+      <article class="item" data-search="uploadAssetsAsync src/features/workers/adapters/outbound/cloudflareAssets.ts ">
+    <h3>uploadAssetsAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareAssets.ts:32:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="uploadBucketsAsync src/features/workers/adapters/outbound/cloudflareAssets.ts ">
+    <h3>uploadBucketsAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareAssets.ts:58:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="hashAsset src/features/workers/adapters/outbound/cloudflareAssets.ts ">
+    <h3>hashAsset</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareAssets.ts:92:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="mimeOf src/features/workers/adapters/outbound/cloudflareAssets.ts ">
+    <h3>mimeOf</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareAssets.ts:100:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-adapters-outbound-cloudflaredomains-ts" class="view" data-view="src/features/workers/adapters/outbound/cloudflareDomains.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/adapters/outbound/cloudflareDomains.ts</h2>
+      <article class="item" data-search="listCronsAsync src/features/workers/adapters/outbound/cloudflareDomains.ts ">
+    <h3>listCronsAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareDomains.ts:16:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="attachDomainAsync src/features/workers/adapters/outbound/cloudflareDomains.ts ">
+    <h3>attachDomainAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareDomains.ts:40:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="detachDomainAsync src/features/workers/adapters/outbound/cloudflareDomains.ts ">
+    <h3>detachDomainAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareDomains.ts:79:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="domainIdsAsync src/features/workers/adapters/outbound/cloudflareDomains.ts ">
+    <h3>domainIdsAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareDomains.ts:98:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="hasAny src/features/workers/adapters/outbound/cloudflareDomains.ts ">
+    <h3>hasAny</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareDomains.ts:117:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-adapters-outbound-cloudflarehttp-ts" class="view" data-view="src/features/workers/adapters/outbound/cloudflareHttp.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/adapters/outbound/cloudflareHttp.ts</h2>
+      <article class="item" data-search="scriptPath src/features/workers/adapters/outbound/cloudflareHttp.ts ">
+    <h3>scriptPath</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareHttp.ts:11:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="emptyAsync src/features/workers/adapters/outbound/cloudflareHttp.ts ">
+    <h3>emptyAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareHttp.ts:16:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="resultAsync src/features/workers/adapters/outbound/cloudflareHttp.ts ">
+    <h3>resultAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareHttp.ts:28:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="sendAsync src/features/workers/adapters/outbound/cloudflareHttp.ts ">
+    <h3>sendAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareHttp.ts:48:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isRecord src/features/workers/adapters/outbound/cloudflareHttp.ts ">
+    <h3>isRecord</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareHttp.ts:73:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="failure src/features/workers/adapters/outbound/cloudflareHttp.ts ">
+    <h3>failure</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareHttp.ts:78:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="unavailable src/features/workers/adapters/outbound/cloudflareHttp.ts ">
+    <h3>unavailable</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareHttp.ts:83:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="invalidResponse src/features/workers/adapters/outbound/cloudflareHttp.ts ">
+    <h3>invalidResponse</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/cloudflareHttp.ts:91:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-adapters-outbound-createfetchworkerscontrolplane-ts" class="view" data-view="src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts</h2>
+      <article class="item" data-search="createFetchWorkersControlPlane src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts ">
+    <h3>createFetchWorkersControlPlane</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts:27:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="scriptExistsAsync src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts ">
+    <h3>scriptExistsAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts:49:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="deployAsync src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts ">
+    <h3>deployAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/createFetchWorkersControlPlane.ts:71:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-adapters-outbound-createfileartifactsource-ts" class="view" data-view="src/features/workers/adapters/outbound/createFileArtifactSource.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/adapters/outbound/createFileArtifactSource.ts</h2>
+      <article class="item" data-search="createFileArtifactSource src/features/workers/adapters/outbound/createFileArtifactSource.ts ">
+    <h3>createFileArtifactSource</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/createFileArtifactSource.ts:9:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="contained src/features/workers/adapters/outbound/createFileArtifactSource.ts ">
+    <h3>contained</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/createFileArtifactSource.ts:39:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="listFilesAsync src/features/workers/adapters/outbound/createFileArtifactSource.ts ">
+    <h3>listFilesAsync</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/createFileArtifactSource.ts:48:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="unreadable src/features/workers/adapters/outbound/createFileArtifactSource.ts ">
+    <h3>unreadable</h3>
+    <p class="muted"><code>src/features/workers/adapters/outbound/createFileArtifactSource.ts:63:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-bindings-ts" class="view" data-view="src/features/workers/bindings.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/bindings.ts</h2>
+      <article class="item" data-search="bindingsAsync src/features/workers/bindings.ts ">
+    <h3>bindingsAsync</h3>
+    <p class="muted"><code>src/features/workers/bindings.ts:7:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="secretBindingsAsync src/features/workers/bindings.ts ">
+    <h3>secretBindingsAsync</h3>
+    <p class="muted"><code>src/features/workers/bindings.ts:33:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-composition-createinfraadapter-ts" class="view" data-view="src/features/workers/composition/createInfraAdapter.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/composition/createInfraAdapter.ts</h2>
+      <article class="item" data-search="createInfraAdapter src/features/workers/composition/createInfraAdapter.ts ">
+    <h3>createInfraAdapter</h3>
+    <p class="muted"><code>src/features/workers/composition/createInfraAdapter.ts:28:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="validateAsync src/features/workers/composition/createInfraAdapter.ts ">
+    <h3>validateAsync</h3>
+    <p class="muted"><code>src/features/workers/composition/createInfraAdapter.ts:45:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="plan src/features/workers/composition/createInfraAdapter.ts ">
+    <h3>plan</h3>
+    <p class="muted"><code>src/features/workers/composition/createInfraAdapter.ts:64:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-destroy-ts" class="view" data-view="src/features/workers/destroy.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/destroy.ts</h2>
+      <article class="item" data-search="destroyAsync src/features/workers/destroy.ts ">
+    <h3>destroyAsync</h3>
+    <p class="muted"><code>src/features/workers/destroy.ts:18:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-ensure-ts" class="view" data-view="src/features/workers/ensure.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/ensure.ts</h2>
+      <article class="item" data-search="ensureAsync src/features/workers/ensure.ts ">
+    <h3>ensureAsync</h3>
+    <p class="muted"><code>src/features/workers/ensure.ts:23:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="ensureDomainAsync src/features/workers/ensure.ts ">
+    <h3>ensureDomainAsync</h3>
+    <p class="muted"><code>src/features/workers/ensure.ts:71:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="ownedResources src/features/workers/ensure.ts ">
+    <h3>ownedResources</h3>
+    <p class="muted"><code>src/features/workers/ensure.ts:93:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="outputs src/features/workers/ensure.ts ">
+    <h3>outputs</h3>
+    <p class="muted"><code>src/features/workers/ensure.ts:108:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-generate-ts" class="view" data-view="src/features/workers/generate.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/generate.ts</h2>
+      <article class="item" data-search="generate src/features/workers/generate.ts ">
+    <h3>generate</h3>
+    <p class="muted"><code>src/features/workers/generate.ts:10:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-status-ts" class="view" data-view="src/features/workers/status.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/status.ts</h2>
+      <article class="item" data-search="statusAsync src/features/workers/status.ts ">
+    <h3>statusAsync</h3>
+    <p class="muted"><code>src/features/workers/status.ts:10:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-workers-support-ts" class="view" data-view="src/features/workers/support.ts" hidden>
+    <section class="panel">
+      <h2>src/features/workers/support.ts</h2>
+      <article class="item" data-search="requestAsync src/features/workers/support.ts ">
+    <h3>requestAsync</h3>
+    <p class="muted"><code>src/features/workers/support.ts:22:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="resourceIds src/features/workers/support.ts ">
+    <h3>resourceIds</h3>
+    <p class="muted"><code>src/features/workers/support.ts:50:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="scriptName src/features/workers/support.ts ">
+    <h3>scriptName</h3>
+    <p class="muted"><code>src/features/workers/support.ts:59:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="identity src/features/workers/support.ts ">
+    <h3>identity</h3>
+    <p class="muted"><code>src/features/workers/support.ts:67:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="wasOwned src/features/workers/support.ts ">
+    <h3>wasOwned</h3>
+    <p class="muted"><code>src/features/workers/support.ts:80:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="failure src/features/workers/support.ts ">
+    <h3>failure</h3>
+    <p class="muted"><code>src/features/workers/support.ts:93:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-testing-fixtures-ts" class="view" data-view="src/testing/fixtures.ts" hidden>
+    <section class="panel">
+      <h2>src/testing/fixtures.ts</h2>
+      <article class="item" data-search="ok src/testing/fixtures.ts ">
+    <h3>ok</h3>
+    <p class="muted"><code>src/testing/fixtures.ts:13:14</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="bytes src/testing/fixtures.ts ">
+    <h3>bytes</h3>
+    <p class="muted"><code>src/testing/fixtures.ts:14:14</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="owned src/testing/fixtures.ts ">
+    <h3>owned</h3>
+    <p class="muted"><code>src/testing/fixtures.ts:32:14</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="ledger src/testing/fixtures.ts ">
+    <h3>ledger</h3>
+    <p class="muted"><code>src/testing/fixtures.ts:44:14</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="context src/testing/fixtures.ts ">
+    <h3>context</h3>
+    <p class="muted"><code>src/testing/fixtures.ts:54:14</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="fakeControlPlane src/testing/fixtures.ts ">
+    <h3>fakeControlPlane</h3>
+    <p class="muted"><code>src/testing/fixtures.ts:81:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="step src/testing/fixtures.ts ">
+    <h3>step</h3>
+    <p class="muted"><code>src/testing/fixtures.ts:84:9</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section>
       </main>
     </div>
     <script>
