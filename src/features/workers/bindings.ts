@@ -10,7 +10,18 @@ export async function bindingsAsync(
 ): Promise<InfraResult<readonly WorkersBinding[]>> {
   const secrets = await secretBindingsAsync(context, desired);
   if (!secrets.ok) return secrets;
-  const plain = Object.entries(desired.selection.vars ?? {}).map(([name, text]) => ({
+  const declared = Object.entries(desired.selection.vars ?? {});
+  const names = new Set(declared.map(([name]) => name));
+  // Public sibling outputs (for example Neon Auth endpoints) bind by their declared variable
+  // name; an explicit `vars` entry always wins.
+  const fromOutputs = desired.availableOutputs.flatMap((output) =>
+    output.visibility === 'public' &&
+    output.environmentVariable !== undefined &&
+    !names.has(output.environmentVariable)
+      ? [[output.environmentVariable, String(output.value)] as const]
+      : [],
+  );
+  const plain = [...declared, ...fromOutputs].map(([name, text]) => ({
     type: 'plain_text' as const,
     name,
     text,
